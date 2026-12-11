@@ -70,18 +70,14 @@ table BuyLots
 		summarizeBy: sum
 		sourceColumn: Profit
 
-	column BenchmarkStartPrice =
-			VAR d = BuyLots[OpenDate]
-			VAR lastDate = MAXX ( FILTER ( Benchmark, Benchmark[Date] <= d ), Benchmark[Date] )
-			RETURN LOOKUPVALUE ( Benchmark[Close], Benchmark[Date], lastDate )
+	/// Benchmark close on the purchase date (or the last trading day before it).
+	column BenchmarkStartPrice = MAXX ( TOPN ( 1, FILTER ( Benchmark, Benchmark[Date] <= BuyLots[OpenDate] ), Benchmark[Date], DESC ), Benchmark[Close] )
 		dataType: double
 		formatString: #,0.00
 		summarizeBy: none
 
-	column BenchmarkEndPrice =
-			VAR d = BuyLots[EndDate]
-			VAR lastDate = MAXX ( FILTER ( Benchmark, Benchmark[Date] <= d ), Benchmark[Date] )
-			RETURN LOOKUPVALUE ( Benchmark[Close], Benchmark[Date], lastDate )
+	/// Benchmark close on the end date (or the last trading day before it).
+	column BenchmarkEndPrice = MAXX ( TOPN ( 1, FILTER ( Benchmark, Benchmark[Date] <= BuyLots[EndDate] ), Benchmark[Date], DESC ), Benchmark[Close] )
 		dataType: double
 		formatString: #,0.00
 		summarizeBy: none

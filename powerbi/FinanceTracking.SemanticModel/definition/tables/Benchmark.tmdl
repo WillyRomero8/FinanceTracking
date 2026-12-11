@@ -19,7 +19,8 @@ table Benchmark
 				let
 				    Response = Web.Contents("https://query1.finance.yahoo.com", [
 				        RelativePath = "v8/finance/chart/" & BenchmarkTicker,
-				        Query = [range = "max", interval = "1d"],
+				        // explicit period: range=max returns thinned (non-daily) data
+				        Query = [period1 = "1262304000", period2 = "9999999999", interval = "1d"],
 				        Headers = [#"User-Agent" = "Mozilla/5.0"]
 				    ]),
 				    Result = Json.Document(Response)[chart][result]{0},
