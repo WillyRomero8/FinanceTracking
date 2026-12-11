@@ -1,13 +1,13 @@
 {
     "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
-    "name":  "6515b26500000000001a",
+    "name":  "67fcd79200000000001b",
     "position":  {
-                     "x":  220,
+                     "x":  670,
                      "y":  10,
-                     "z":  26000,
+                     "z":  27000,
                      "height":  110,
-                     "width":  200,
-                     "tabOrder":  26000
+                     "width":  190,
+                     "tabOrder":  27000
                  },
     "visual":  {
                    "visualType":  "card",
@@ -23,11 +23,11 @@
                                                                                                                                                               "Entity":  "_Measures"
                                                                                                                                                           }
                                                                                                                                         },
-                                                                                                                         "Property":  "Closed Trades"
+                                                                                                                         "Property":  "Return % (Buys)"
                                                                                                                      }
                                                                                                      },
-                                                                                           "queryRef":  "_Measures.Closed Trades",
-                                                                                           "nativeQueryRef":  "Closed Trades"
+                                                                                           "queryRef":  "_Measures.Return % (Buys)",
+                                                                                           "nativeQueryRef":  "Return % (Buys)"
                                                                                        }
                                                                                    ]
                                                                }

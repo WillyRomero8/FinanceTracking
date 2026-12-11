@@ -263,6 +263,67 @@ table _Measures
 		displayFolder: 5. Performance
 		lineageTag: ae71f94d-07f8-418e-b65f-7a217dad3c73
 
+	/// EUR invested in the BUY lots in context (filter by Calendar = purchase date).
+	measure 'Invested (Buys)' = SUM ( BuyLots[Invested] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 6. Buys vs S&P 500
+
+	/// Current value (open lots) plus sale value (closed lots).
+	measure 'Value (Buys)' = SUM ( BuyLots[Value] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 6. Buys vs S&P 500
+
+	/// Price profit of those buys: unrealized (open) + realized (closed). Excludes dividends.
+	measure 'Price Profit (Buys)' = SUM ( BuyLots[Profit] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 6. Buys vs S&P 500
+
+	/// Net dividends paid on those positions (matched by position ID; only dividends inside the exported period).
+	measure 'Dividends (Buys)' =
+			CALCULATE (
+			    [Dividends Net],
+			    TREATAS ( VALUES ( BuyLots[PositionID] ), CashOperations[PositionID] ),
+			    REMOVEFILTERS ( Calendar )
+			)
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 6. Buys vs S&P 500
+
+	/// Price profit + net dividends: comparable with an accumulating S&P 500 fund.
+	measure 'Profit (Buys)' = [Price Profit (Buys)] + [Dividends (Buys)]
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 6. Buys vs S&P 500
+
+	measure 'Return % (Buys)' = DIVIDE ( [Profit (Buys)], [Invested (Buys)] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 6. Buys vs S&P 500
+
+	/// Profit the same EUR would have made in the benchmark, bought the same days and valued on the same end dates.
+	measure 'S&P 500 Profit (Same Buys)' = SUM ( BuyLots[BenchmarkProfit] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 6. Buys vs S&P 500
+
+	measure 'S&P 500 Return %' = DIVIDE ( [S&P 500 Profit (Same Buys)], [Invested (Buys)] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 6. Buys vs S&P 500
+
+	/// Positive = your buys beat the S&P 500.
+	measure 'Profit vs S&P 500' = [Profit (Buys)] - [S&P 500 Profit (Same Buys)]
+		formatString: +#,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 6. Buys vs S&P 500
+
+	/// Difference in return, in percentage points. Positive = your buys beat the S&P 500.
+	measure 'Return vs S&P 500' = [Return % (Buys)] - [S&P 500 Return %]
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 6. Buys vs S&P 500
+
+	measure 'Number of Buys' = DISTINCTCOUNT ( BuyLots[PositionID] )
+		formatString: #,0
+		displayFolder: 6. Buys vs S&P 500
+
+	measure 'Benchmark Last Date' = MAX ( Benchmark[Date] )
+		formatString: yyyy-mm-dd
+		displayFolder: 6. Buys vs S&P 500
+
 	column Placeholder
 		dataType: string
 		isHidden

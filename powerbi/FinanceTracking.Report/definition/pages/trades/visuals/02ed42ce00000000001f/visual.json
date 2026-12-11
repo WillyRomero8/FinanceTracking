@@ -1,16 +1,16 @@
 {
     "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
-    "name":  "189bd419000000000020",
+    "name":  "02ed42ce00000000001f",
     "position":  {
-                     "x":  640,
+                     "x":  10,
                      "y":  130,
-                     "z":  32000,
+                     "z":  31000,
                      "height":  290,
-                     "width":  630,
-                     "tabOrder":  32000
+                     "width":  620,
+                     "tabOrder":  31000
                  },
     "visual":  {
-                   "visualType":  "clusteredBarChart",
+                   "visualType":  "clusteredColumnChart",
                    "query":  {
                                  "queryState":  {
                                                     "Category":  {
@@ -20,14 +20,14 @@
                                                                                                            "Column":  {
                                                                                                                           "Expression":  {
                                                                                                                                              "SourceRef":  {
-                                                                                                                                                               "Entity":  "Instrument"
+                                                                                                                                                               "Entity":  "Calendar"
                                                                                                                                                            }
                                                                                                                                          },
-                                                                                                                          "Property":  "DisplayName"
+                                                                                                                          "Property":  "Year"
                                                                                                                       }
                                                                                                        },
-                                                                                             "queryRef":  "Instrument.DisplayName",
-                                                                                             "nativeQueryRef":  "DisplayName"
+                                                                                             "queryRef":  "Calendar.Year",
+                                                                                             "nativeQueryRef":  "Year"
                                                                                          }
                                                                                      ]
                                                                  },
@@ -41,33 +41,29 @@
                                                                                                                                                          "Entity":  "_Measures"
                                                                                                                                                      }
                                                                                                                                    },
-                                                                                                                    "Property":  "Realized P/L"
+                                                                                                                    "Property":  "Return % (Buys)"
                                                                                                                 }
                                                                                                 },
-                                                                                      "queryRef":  "_Measures.Realized P/L",
-                                                                                      "nativeQueryRef":  "Realized P/L"
+                                                                                      "queryRef":  "_Measures.Return % (Buys)",
+                                                                                      "nativeQueryRef":  "Return % (Buys)"
+                                                                                  },
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "_Measures"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "S\u0026P 500 Return %"
+                                                                                                                }
+                                                                                                },
+                                                                                      "queryRef":  "_Measures.S\u0026P 500 Return %",
+                                                                                      "nativeQueryRef":  "S\u0026P 500 Return %"
                                                                                   }
                                                                               ]
                                                           }
-                                                },
-                                 "sortDefinition":  {
-                                                        "sort":  [
-                                                                     {
-                                                                         "field":  {
-                                                                                       "Measure":  {
-                                                                                                       "Expression":  {
-                                                                                                                          "SourceRef":  {
-                                                                                                                                            "Entity":  "_Measures"
-                                                                                                                                        }
-                                                                                                                      },
-                                                                                                       "Property":  "Realized P/L"
-                                                                                                   }
-                                                                                   },
-                                                                         "direction":  "Descending"
-                                                                     }
-                                                                 ],
-                                                        "isDefaultSort":  true
-                                                    }
+                                                }
                              },
                    "drillFilterOtherVisuals":  true,
                    "visualContainerObjects":  {
@@ -84,7 +80,7 @@
                                                                                        "text":  {
                                                                                                     "expr":  {
                                                                                                                  "Literal":  {
-                                                                                                                                 "Value":  "\u0027Realized P/L by instrument\u0027"
+                                                                                                                                 "Value":  "\u0027Return of your buys vs S\u0026P 500, by year bought\u0027"
                                                                                                                              }
                                                                                                              }
                                                                                                 }

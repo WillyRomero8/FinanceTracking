@@ -1,13 +1,13 @@
 {
     "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
-    "name":  "6a82621800000000001e",
+    "name":  "4774575d00000000001c",
     "position":  {
-                     "x":  1060,
+                     "x":  870,
                      "y":  10,
-                     "z":  30000,
+                     "z":  28000,
                      "height":  110,
-                     "width":  200,
-                     "tabOrder":  30000
+                     "width":  190,
+                     "tabOrder":  28000
                  },
     "visual":  {
                    "visualType":  "card",
@@ -23,11 +23,11 @@
                                                                                                                                                               "Entity":  "_Measures"
                                                                                                                                                           }
                                                                                                                                         },
-                                                                                                                         "Property":  "Avg Loss"
+                                                                                                                         "Property":  "S\u0026P 500 Return %"
                                                                                                                      }
                                                                                                      },
-                                                                                           "queryRef":  "_Measures.Avg Loss",
-                                                                                           "nativeQueryRef":  "Avg Loss"
+                                                                                           "queryRef":  "_Measures.S\u0026P 500 Return %",
+                                                                                           "nativeQueryRef":  "S\u0026P 500 Return %"
                                                                                        }
                                                                                    ]
                                                                }

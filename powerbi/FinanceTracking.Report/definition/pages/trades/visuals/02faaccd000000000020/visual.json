@@ -1,16 +1,16 @@
 {
     "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
-    "name":  "3990297400000000001f",
+    "name":  "02faaccd000000000020",
     "position":  {
-                     "x":  10,
+                     "x":  640,
                      "y":  130,
-                     "z":  31000,
+                     "z":  32000,
                      "height":  290,
-                     "width":  620,
-                     "tabOrder":  31000
+                     "width":  630,
+                     "tabOrder":  32000
                  },
     "visual":  {
-                   "visualType":  "clusteredColumnChart",
+                   "visualType":  "clusteredBarChart",
                    "query":  {
                                  "queryState":  {
                                                     "Category":  {
@@ -20,14 +20,14 @@
                                                                                                            "Column":  {
                                                                                                                           "Expression":  {
                                                                                                                                              "SourceRef":  {
-                                                                                                                                                               "Entity":  "Calendar"
+                                                                                                                                                               "Entity":  "Instrument"
                                                                                                                                                            }
                                                                                                                                          },
-                                                                                                                          "Property":  "YearMonth"
+                                                                                                                          "Property":  "DisplayName"
                                                                                                                       }
                                                                                                        },
-                                                                                             "queryRef":  "Calendar.YearMonth",
-                                                                                             "nativeQueryRef":  "YearMonth"
+                                                                                             "queryRef":  "Instrument.DisplayName",
+                                                                                             "nativeQueryRef":  "DisplayName"
                                                                                          }
                                                                                      ]
                                                                  },
@@ -41,15 +41,33 @@
                                                                                                                                                          "Entity":  "_Measures"
                                                                                                                                                      }
                                                                                                                                    },
-                                                                                                                    "Property":  "Realized P/L"
+                                                                                                                    "Property":  "Profit vs S\u0026P 500"
                                                                                                                 }
                                                                                                 },
-                                                                                      "queryRef":  "_Measures.Realized P/L",
-                                                                                      "nativeQueryRef":  "Realized P/L"
+                                                                                      "queryRef":  "_Measures.Profit vs S\u0026P 500",
+                                                                                      "nativeQueryRef":  "Profit vs S\u0026P 500"
                                                                                   }
                                                                               ]
                                                           }
-                                                }
+                                                },
+                                 "sortDefinition":  {
+                                                        "sort":  [
+                                                                     {
+                                                                         "field":  {
+                                                                                       "Measure":  {
+                                                                                                       "Expression":  {
+                                                                                                                          "SourceRef":  {
+                                                                                                                                            "Entity":  "_Measures"
+                                                                                                                                        }
+                                                                                                                      },
+                                                                                                       "Property":  "Profit vs S\u0026P 500"
+                                                                                                   }
+                                                                                   },
+                                                                         "direction":  "Descending"
+                                                                     }
+                                                                 ],
+                                                        "isDefaultSort":  true
+                                                    }
                              },
                    "drillFilterOtherVisuals":  true,
                    "visualContainerObjects":  {
@@ -66,7 +84,7 @@
                                                                                        "text":  {
                                                                                                     "expr":  {
                                                                                                                  "Literal":  {
-                                                                                                                                 "Value":  "\u0027Realized P/L by month\u0027"
+                                                                                                                                 "Value":  "\u0027Profit vs S\u0026P 500 by instrument\u0027"
                                                                                                                              }
                                                                                                              }
                                                                                                 }

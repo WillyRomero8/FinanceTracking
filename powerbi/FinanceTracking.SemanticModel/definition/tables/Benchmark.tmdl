@@ -1,0 +1,37 @@
+/// Daily close of the benchmark (BenchmarkTicker) from Yahoo Finance, in the fund's currency (EUR for SXR8.DE).
+table Benchmark
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Close
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: Close
+
+	partition Benchmark = m
+		mode: import
+		source =
+				let
+				    Response = Web.Contents("https://query1.finance.yahoo.com", [
+				        RelativePath = "v8/finance/chart/" & BenchmarkTicker,
+				        Query = [range = "max", interval = "1d"],
+				        Headers = [#"User-Agent" = "Mozilla/5.0"]
+				    ]),
+				    Result = Json.Document(Response)[chart][result]{0},
+				    Stamps = Result[timestamp],
+				    Closes = try Result[indicators][adjclose]{0}[adjclose] otherwise Result[indicators][quote]{0}[close],
+				    AsTable = Table.FromColumns({Stamps, Closes}, {"Unix", "Close"}),
+				    NonNull = Table.SelectRows(AsTable, each [Unix] <> null and [Close] <> null),
+				    AddDate = Table.AddColumn(NonNull, "Date", each Date.From(#datetime(1970, 1, 1, 0, 0, 0) + #duration(0, 0, 0, [Unix])), type date),
+				    // one row per day (the last quote of the day wins)
+				    Grouped = Table.Group(AddDate, {"Date"}, {{"Close", each List.Last([Close]), type number}}),
+				    // if Yahoo is unreachable, load an empty table instead of failing the whole refresh
+				    Safe = try Table.Buffer(Grouped) otherwise #table(type table [Date = date, Close = number], {})
+				in
+				    Safe
+

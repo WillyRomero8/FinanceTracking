@@ -1,13 +1,13 @@
 {
     "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
-    "name":  "6cc1b86e000000000019",
+    "name":  "65c856d100000000001a",
     "position":  {
-                     "x":  10,
+                     "x":  470,
                      "y":  10,
-                     "z":  25000,
+                     "z":  26000,
                      "height":  110,
-                     "width":  200,
-                     "tabOrder":  25000
+                     "width":  190,
+                     "tabOrder":  26000
                  },
     "visual":  {
                    "visualType":  "card",
@@ -23,11 +23,11 @@
                                                                                                                                                               "Entity":  "_Measures"
                                                                                                                                                           }
                                                                                                                                         },
-                                                                                                                         "Property":  "Realized P/L"
+                                                                                                                         "Property":  "Profit (Buys)"
                                                                                                                      }
                                                                                                      },
-                                                                                           "queryRef":  "_Measures.Realized P/L",
-                                                                                           "nativeQueryRef":  "Realized P/L"
+                                                                                           "queryRef":  "_Measures.Profit (Buys)",
+                                                                                           "nativeQueryRef":  "Profit (Buys)"
                                                                                        }
                                                                                    ]
                                                                }

@@ -1,13 +1,13 @@
 {
     "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
-    "name":  "2da03ec200000000001c",
+    "name":  "06028133000000000019",
     "position":  {
-                     "x":  640,
+                     "x":  270,
                      "y":  10,
-                     "z":  28000,
+                     "z":  25000,
                      "height":  110,
-                     "width":  200,
-                     "tabOrder":  28000
+                     "width":  190,
+                     "tabOrder":  25000
                  },
     "visual":  {
                    "visualType":  "card",
@@ -23,11 +23,11 @@
                                                                                                                                                               "Entity":  "_Measures"
                                                                                                                                                           }
                                                                                                                                         },
-                                                                                                                         "Property":  "Profit Factor"
+                                                                                                                         "Property":  "Invested (Buys)"
                                                                                                                      }
                                                                                                      },
-                                                                                           "queryRef":  "_Measures.Profit Factor",
-                                                                                           "nativeQueryRef":  "Profit Factor"
+                                                                                           "queryRef":  "_Measures.Invested (Buys)",
+                                                                                           "nativeQueryRef":  "Invested (Buys)"
                                                                                        }
                                                                                    ]
                                                                }

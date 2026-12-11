@@ -19,4 +19,6 @@ ref table ClosedPositions
 ref table CashOperations
 ref table Instrument
 ref table Calendar
+ref table BuyLots
+ref table Benchmark
 

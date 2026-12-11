@@ -1,0 +1,130 @@
+/// One row per BUY lot, open or closed, dated by purchase date, with what the same money would have earned in the benchmark (S&P 500).
+/// A partially closed position has one Open row (remaining part) and one Closed row per part sold.
+table BuyLots
+
+	column PositionID
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: PositionID
+
+	column Ticker
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ticker
+
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Category
+
+	/// Open = still held, Closed = sold.
+	column Status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status
+
+	column OpenDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: OpenDate
+
+	/// Snapshot date for open lots, sale date for closed lots.
+	column EndDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: EndDate
+
+	column Volume
+		dataType: double
+		formatString: #,0.####
+		summarizeBy: sum
+		sourceColumn: Volume
+
+	column OpenPrice
+		dataType: double
+		formatString: #,0.00##
+		summarizeBy: none
+		sourceColumn: OpenPrice
+
+	/// EUR paid for the lot.
+	column Invested
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Invested
+
+	/// EUR value now (open) or sale value (closed).
+	column Value
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Value
+
+	/// EUR profit: unrealized net profit (open) or realized P/L (closed). Dividends not included.
+	column Profit
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Profit
+
+	column BenchmarkStartPrice =
+			VAR d = BuyLots[OpenDate]
+			VAR lastDate = MAXX ( FILTER ( Benchmark, Benchmark[Date] <= d ), Benchmark[Date] )
+			RETURN LOOKUPVALUE ( Benchmark[Close], Benchmark[Date], lastDate )
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+
+	column BenchmarkEndPrice =
+			VAR d = BuyLots[EndDate]
+			VAR lastDate = MAXX ( FILTER ( Benchmark, Benchmark[Date] <= d ), Benchmark[Date] )
+			RETURN LOOKUPVALUE ( Benchmark[Close], Benchmark[Date], lastDate )
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+
+	/// What the same EUR would be worth in the benchmark on EndDate.
+	column BenchmarkValue = DIVIDE ( BuyLots[Invested] * BuyLots[BenchmarkEndPrice], BuyLots[BenchmarkStartPrice] )
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+
+	column BenchmarkProfit = IF ( NOT ISBLANK ( BuyLots[BenchmarkValue] ), BuyLots[BenchmarkValue] - BuyLots[Invested] )
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+
+	partition BuyLots = m
+		mode: import
+		source =
+				let
+				    OpenBuys = Table.SelectRows(OpenPositions, each [Side] = "BUY"),
+				    OpenRows = Table.FromRecords(List.Transform(Table.ToRecords(OpenBuys), each [
+				        PositionID = [PositionID], Ticker = [Ticker], Category = [Category], Status = "Open",
+				        OpenDate = [OpenDate], EndDate = if [AsOf] = null then null else DateTime.Date([AsOf]),
+				        Volume = [Volume], OpenPrice = [OpenPrice],
+				        Invested = [CostBasis], Value = [MarketValue], Profit = [NetProfit]
+				    ])),
+				    ClosedBuys = Table.SelectRows(ClosedPositions, each [Side] = "BUY"),
+				    ClosedRows = Table.FromRecords(List.Transform(Table.ToRecords(ClosedBuys), each [
+				        PositionID = [PositionID], Ticker = [Ticker], Category = [Category], Status = "Closed",
+				        OpenDate = [OpenDate], EndDate = [CloseDate],
+				        Volume = [Volume], OpenPrice = [OpenPrice],
+				        Invested = [PurchaseValue], Value = [SaleValue], Profit = [ProfitLoss]
+				    ])),
+				    Columns = {"PositionID", "Ticker", "Category", "Status", "OpenDate", "EndDate", "Volume", "OpenPrice", "Invested", "Value", "Profit"},
+				    Combined = Table.Combine({
+				        if Table.IsEmpty(OpenBuys) then #table(Columns, {}) else OpenRows,
+				        if Table.IsEmpty(ClosedBuys) then #table(Columns, {}) else ClosedRows
+				    }),
+				    Typed = Table.TransformColumnTypes(Combined, {
+				        {"PositionID", Int64.Type}, {"Ticker", type text}, {"Category", type text}, {"Status", type text},
+				        {"OpenDate", type date}, {"EndDate", type date}, {"Volume", type number}, {"OpenPrice", type number},
+				        {"Invested", type number}, {"Value", type number}, {"Profit", type number}
+				    })
+				in
+				    Typed
+

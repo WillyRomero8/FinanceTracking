@@ -184,3 +184,8 @@ expression XtbWorkbooks =
 
 	annotation PBI_ResultType = Table
 
+/// Yahoo Finance symbol used as the S&P 500 benchmark. SXR8.DE = iShares Core S&P 500 UCITS ETF (Acc), in EUR on Xetra: dividends reinvested, EUR/USD effect included.
+expression BenchmarkTicker = "SXR8.DE" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+	annotation PBI_ResultType = Text
+

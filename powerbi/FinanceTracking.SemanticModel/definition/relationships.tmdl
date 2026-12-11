@@ -28,3 +28,11 @@ relationship CashOperations_Ticker
 	fromColumn: CashOperations.Ticker
 	toColumn: Instrument.Ticker
 
+relationship BuyLots_OpenDate
+	fromColumn: BuyLots.OpenDate
+	toColumn: Calendar.Date
+
+relationship BuyLots_Ticker
+	fromColumn: BuyLots.Ticker
+	toColumn: Instrument.Ticker
+
