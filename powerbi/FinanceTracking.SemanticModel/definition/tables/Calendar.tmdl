@@ -1,0 +1,77 @@
+/// Date table, from the start of the year of the oldest date in the data to the end of the current year.
+table Calendar
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthNumber
+
+	column YearMonthNumber
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: YearMonthNumber
+
+	/// e.g. 2026-03
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+		sortByColumn: YearMonthNumber
+
+	column MonthStart
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Candidates = List.RemoveNulls(List.Combine({
+				        OpenPositions[OpenDate], ClosedPositions[OpenDate], ClosedPositions[CloseDate], CashOperations[OperationDate]
+				    })),
+				    Today = Date.From(DateTime.LocalNow()),
+				    StartDate = Date.StartOfYear(if List.IsEmpty(Candidates) then Today else List.Min(Candidates)),
+				    EndDate = Date.EndOfYear(Today),
+				    Dates = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
+				    Base = Table.FromList(Dates, Splitter.SplitByNothing(), type table [Date = date]),
+				    AddYear = Table.AddColumn(Base, "Year", each Date.Year([Date]), Int64.Type),
+				    AddQuarter = Table.AddColumn(AddYear, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    AddMonthNo = Table.AddColumn(AddQuarter, "MonthNumber", each Date.Month([Date]), Int64.Type),
+				    AddMonth = Table.AddColumn(AddMonthNo, "Month", each Date.ToText([Date], [Format = "MMM", Culture = "en-US"]), type text),
+				    AddYMNo = Table.AddColumn(AddMonth, "YearMonthNumber", each [Year] * 100 + [MonthNumber], Int64.Type),
+				    AddYM = Table.AddColumn(AddYMNo, "YearMonth", each Date.ToText([Date], [Format = "yyyy-MM", Culture = "en-US"]), type text),
+				    AddMonthStart = Table.AddColumn(AddYM, "MonthStart", each Date.StartOfMonth([Date]), type date)
+				in
+				    AddMonthStart
+

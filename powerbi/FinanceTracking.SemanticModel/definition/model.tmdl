@@ -1,0 +1,17 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+	annotation PBI_QueryOrder = ["SourceFolder","fxToDateTime","fxXtbSheet","fxXtbAsOf","XtbWorkbooks","ClosedPositions","CashOperations","OpenPositions","Instrument","Calendar","_Measures"]
+
+ref table _Measures
+ref table OpenPositions
+ref table ClosedPositions
+ref table CashOperations
+ref table Instrument
+ref table Calendar
+

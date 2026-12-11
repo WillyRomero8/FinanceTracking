@@ -1,0 +1,30 @@
+relationship ClosedPositions_CloseDate
+	fromColumn: ClosedPositions.CloseDate
+	toColumn: Calendar.Date
+
+relationship ClosedPositions_OpenDate
+	isActive: false
+	fromColumn: ClosedPositions.OpenDate
+	toColumn: Calendar.Date
+
+relationship CashOperations_OperationDate
+	fromColumn: CashOperations.OperationDate
+	toColumn: Calendar.Date
+
+relationship OpenPositions_OpenDate
+	isActive: false
+	fromColumn: OpenPositions.OpenDate
+	toColumn: Calendar.Date
+
+relationship OpenPositions_Ticker
+	fromColumn: OpenPositions.Ticker
+	toColumn: Instrument.Ticker
+
+relationship ClosedPositions_Ticker
+	fromColumn: ClosedPositions.Ticker
+	toColumn: Instrument.Ticker
+
+relationship CashOperations_Ticker
+	fromColumn: CashOperations.Ticker
+	toColumn: Instrument.Ticker
+

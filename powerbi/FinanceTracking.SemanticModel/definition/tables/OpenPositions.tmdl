@@ -1,0 +1,180 @@
+/// Snapshot of open lots from the most recent export (one row per open position ID).
+table OpenPositions
+
+	column PositionID
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: PositionID
+
+	column Ticker
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ticker
+
+	column InstrumentName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: InstrumentName
+
+	/// STOCK or CFD
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Category
+
+	/// BUY or SELL
+	column Side
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Side
+
+	column Volume
+		dataType: double
+		formatString: #,0.####
+		summarizeBy: sum
+		sourceColumn: Volume
+
+	/// Current value in EUR as reported by XTB (always positive).
+	column Value
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Value
+
+	/// Current value in EUR, negative for SELL (short) lots. Sums to XTB's "Open position value".
+	column MarketValue
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: MarketValue
+
+	/// Value at open in EUR (MarketValue - GrossProfit).
+	column CostBasis
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: CostBasis
+
+	column CurrentPrice
+		dataType: double
+		formatString: #,0.00##
+		summarizeBy: none
+		sourceColumn: CurrentPrice
+
+	column OpenPrice
+		dataType: double
+		formatString: #,0.00##
+		summarizeBy: none
+		sourceColumn: OpenPrice
+
+	column OpenTime
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		summarizeBy: none
+		sourceColumn: OpenTime
+
+	column OpenDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: OpenDate
+
+	column DaysHeld
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: DaysHeld
+
+	/// Net profit in EUR (gross profit + swap + rollover). Sums to XTB's "Open position profit".
+	column NetProfit
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: NetProfit
+
+	column NetProfitPct
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: NetProfitPct
+
+	column GrossProfit
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: GrossProfit
+
+	column Margin
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Margin
+
+	column OpenCommission
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: OpenCommission
+
+	column Swap
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Swap
+
+	column Rollover
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Rollover
+
+	column AsOf
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		summarizeBy: none
+		sourceColumn: AsOf
+
+	partition OpenPositions = m
+		mode: import
+		source =
+				let
+				    WithAsOf = Table.AddColumn(XtbWorkbooks, "AsOf", each fxXtbAsOf([Book]), type nullable datetime),
+				    Latest = Table.Max(WithAsOf, "AsOf"),
+				    Raw = fxXtbSheet(Latest[Book], "Open Positions", "Product", "Instrument/Position"),
+				    Rows = Table.SelectRows(Raw, each [Ticker] <> null and [Ticker] <> ""),
+				    // XTB lists one summary row per instrument (Type empty) followed by its lots (Type BUY/SELL)
+				    Flagged = Table.AddColumn(Rows, "__IsInstrument", each [Type] = null or [Type] = ""),
+				    AddName = Table.AddColumn(Flagged, "InstrumentName", each if [__IsInstrument] then Text.From([#"Instrument/Position"]) else null, type nullable text),
+				    AddCat = Table.AddColumn(AddName, "InstrumentCategory", each if [__IsInstrument] then [Category] else null, type nullable text),
+				    Filled = Table.FillDown(AddCat, {"InstrumentName", "InstrumentCategory"}),
+				    Lots = Table.SelectRows(Filled, each not [__IsInstrument]),
+				    Renamed = Table.RenameColumns(Lots, {
+				        {"Instrument/Position", "PositionID"}, {"Type", "Side"}, {"Current price", "CurrentPrice"},
+				        {"Open price", "OpenPrice"}, {"Open time (UTC)", "OpenTime"}, {"Net Profit %", "NetProfitPct"},
+				        {"Net Profit", "NetProfit"}, {"Gross Profit", "GrossProfit"}, {"Open Commission", "OpenCommission"}
+				    }, MissingField.Ignore),
+				    Kept = Table.SelectColumns(Renamed, {
+				        "PositionID", "Ticker", "InstrumentName", "InstrumentCategory", "Side", "Volume", "Value",
+				        "CurrentPrice", "OpenPrice", "OpenTime", "NetProfitPct", "NetProfit", "GrossProfit",
+				        "Margin", "OpenCommission", "Swap", "Rollover"
+				    }, MissingField.UseNull),
+				    Recat = Table.RenameColumns(Kept, {{"InstrumentCategory", "Category"}}),
+				    Dates = Table.TransformColumns(Recat, {{"OpenTime", fxToDateTime, type nullable datetime}}),
+				    Typed = Table.TransformColumnTypes(Dates, {
+				        {"PositionID", Int64.Type}, {"Ticker", type text}, {"Side", type text},
+				        {"Volume", type number}, {"Value", type number}, {"CurrentPrice", type number}, {"OpenPrice", type number},
+				        {"NetProfitPct", type number}, {"NetProfit", type number}, {"GrossProfit", type number},
+				        {"Margin", type number}, {"OpenCommission", type number}, {"Swap", type number}, {"Rollover", type number}
+				    }, "en-US"),
+				    ZeroFilled = Table.ReplaceValue(Typed, null, 0, Replacer.ReplaceValue,
+				        {"Value", "NetProfit", "GrossProfit", "Margin", "OpenCommission", "Swap", "Rollover"}),
+				    Pct = Table.TransformColumns(ZeroFilled, {{"NetProfitPct", each if _ = null then null else _ / 100, type nullable number}}),
+				    AddAsOf = Table.AddColumn(Pct, "AsOf", each Latest[AsOf], type nullable datetime),
+				    AddMV = Table.AddColumn(AddAsOf, "MarketValue", each if [Side] = "SELL" then -[Value] else [Value], type number),
+				    AddCost = Table.AddColumn(AddMV, "CostBasis", each [MarketValue] - [GrossProfit], type number),
+				    AddOpenDate = Table.AddColumn(AddCost, "OpenDate", each if [OpenTime] = null then null else DateTime.Date([OpenTime]), type nullable date),
+				    AddDays = Table.AddColumn(AddOpenDate, "DaysHeld", each if [OpenTime] = null or [AsOf] = null then null else Duration.Days([AsOf] - [OpenTime]), Int64.Type)
+				in
+				    AddDays
+

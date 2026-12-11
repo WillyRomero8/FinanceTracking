@@ -1,0 +1,172 @@
+/// Closed lots from all exports (partial closes are separate rows).
+table ClosedPositions
+
+	column PositionID
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: PositionID
+
+	column Ticker
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ticker
+
+	column InstrumentName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: InstrumentName
+
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Side
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Side
+
+	column Volume
+		dataType: double
+		formatString: #,0.####
+		summarizeBy: sum
+		sourceColumn: Volume
+
+	column OpenPrice
+		dataType: double
+		formatString: #,0.00##
+		summarizeBy: none
+		sourceColumn: OpenPrice
+
+	column ClosePrice
+		dataType: double
+		formatString: #,0.00##
+		summarizeBy: none
+		sourceColumn: ClosePrice
+
+	column OpenTime
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		summarizeBy: none
+		sourceColumn: OpenTime
+
+	column CloseTime
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		summarizeBy: none
+		sourceColumn: CloseTime
+
+	column OpenDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: OpenDate
+
+	column CloseDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: CloseDate
+
+	column HoldingDays
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: HoldingDays
+
+	/// Realized P/L in EUR.
+	column ProfitLoss
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: ProfitLoss
+
+	column GrossProfit
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: GrossProfit
+
+	/// Purchase value in EUR.
+	column PurchaseValue
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: PurchaseValue
+
+	/// Sale value in EUR.
+	column SaleValue
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: SaleValue
+
+	column Commission
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Commission
+
+	column Swap
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Swap
+
+	column Rollover
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Rollover
+
+	/// Win / Loss / Break-even
+	column Result
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Result
+
+	column Comment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Comment
+
+	partition ClosedPositions = m
+		mode: import
+		source =
+				let
+				    Tables = Table.AddColumn(XtbWorkbooks, "T", each fxXtbSheet([Book], "Closed Positions", "Instrument", "Ticker")),
+				    Combined = Table.Combine(Tables[T]),
+				    // drops the "Profit/loss" total row at the bottom
+				    Rows = Table.SelectRows(Combined, each [Ticker] <> null and [Ticker] <> ""),
+				    Renamed = Table.RenameColumns(Rows, {
+				        {"Instrument", "InstrumentName"}, {"Type", "Side"}, {"Open Price", "OpenPrice"},
+				        {"Open Time (UTC)", "OpenTime"}, {"Close Price", "ClosePrice"}, {"Close Time (UTC)", "CloseTime"},
+				        {"Profit/Loss", "ProfitLoss"}, {"Gross Profit", "GrossProfit"}, {"Purchase Value", "PurchaseValue"},
+				        {"Sale Value", "SaleValue"}, {"Position ID", "PositionID"}
+				    }, MissingField.Ignore),
+				    Kept = Table.SelectColumns(Renamed, {
+				        "PositionID", "Ticker", "InstrumentName", "Category", "Side", "Volume", "OpenPrice", "OpenTime",
+				        "ClosePrice", "CloseTime", "ProfitLoss", "GrossProfit", "PurchaseValue", "SaleValue",
+				        "Commission", "Swap", "Rollover", "Comment"
+				    }, MissingField.UseNull),
+				    Dates = Table.TransformColumns(Kept, {
+				        {"OpenTime", fxToDateTime, type nullable datetime}, {"CloseTime", fxToDateTime, type nullable datetime}
+				    }),
+				    Typed = Table.TransformColumnTypes(Dates, {
+				        {"PositionID", Int64.Type}, {"Ticker", type text}, {"InstrumentName", type text}, {"Category", type text},
+				        {"Side", type text}, {"Volume", type number}, {"OpenPrice", type number}, {"ClosePrice", type number},
+				        {"ProfitLoss", type number}, {"GrossProfit", type number}, {"PurchaseValue", type number},
+				        {"SaleValue", type number}, {"Commission", type number}, {"Swap", type number},
+				        {"Rollover", type number}, {"Comment", type text}
+				    }, "en-US"),
+				    ZeroFilled = Table.ReplaceValue(Typed, null, 0, Replacer.ReplaceValue, {"Commission", "Swap", "Rollover"}),
+				    // the same trade can appear in several overlapping exports
+				    Distinct = Table.Distinct(ZeroFilled),
+				    AddOpenDate = Table.AddColumn(Distinct, "OpenDate", each if [OpenTime] = null then null else DateTime.Date([OpenTime]), type nullable date),
+				    AddCloseDate = Table.AddColumn(AddOpenDate, "CloseDate", each if [CloseTime] = null then null else DateTime.Date([CloseTime]), type nullable date),
+				    AddDays = Table.AddColumn(AddCloseDate, "HoldingDays", each if [OpenTime] = null or [CloseTime] = null then null else Duration.Days([CloseTime] - [OpenTime]), Int64.Type),
+				    AddResult = Table.AddColumn(AddDays, "Result", each if [ProfitLoss] > 0 then "Win" else if [ProfitLoss] < 0 then "Loss" else "Break-even", type text)
+				in
+				    AddResult
+

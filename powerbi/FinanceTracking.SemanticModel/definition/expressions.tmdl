@@ -1,0 +1,54 @@
+/// Folder that holds the XTB Excel exports (every .xlsx in it is loaded).
+expression SourceFolder = "C:\Users\guill\FinanceTracking\src" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+	annotation PBI_ResultType = Text
+
+/// Converts an Excel serial number (or a date/text value) to a datetime.
+expression fxToDateTime =
+		(v as any) as nullable datetime =>
+		    if v = null or v = "" then null
+		    else if v is number then #datetime(1899, 12, 30, 0, 0, 0) + Duration.From(v)
+		    else DateTime.From(v)
+
+	annotation PBI_ResultType = Function
+
+/// Returns a sheet of an XTB workbook as a table, starting at the row whose first two cells match the given headers.
+expression fxXtbSheet =
+		(book as table, sheetName as text, firstHeader as text, secondHeader as text) as table =>
+		    let
+		        Sheets = Table.SelectRows(book, each [Kind] = "Sheet" and [Name] = sheetName),
+		        Sheet = Sheets{0}[Data],
+		        Indexed = Table.AddIndexColumn(Sheet, "__RowIndex", 0, 1),
+		        HeaderRow = Table.SelectRows(Indexed, each [Column1] = firstHeader and [Column2] = secondHeader){0}[__RowIndex],
+		        Skipped = Table.Skip(Sheet, HeaderRow),
+		        Promoted = Table.PromoteHeaders(Skipped, [PromoteAllScalars = true])
+		    in
+		        Promoted
+
+	annotation PBI_ResultType = Function
+
+/// Reads the "Data as of report generated" timestamp of an XTB workbook.
+expression fxXtbAsOf =
+		(book as table) as nullable datetime =>
+		    let
+		        Sheets = Table.SelectRows(book, each [Kind] = "Sheet" and [Name] = "Open Positions"),
+		        Hit = if Table.IsEmpty(Sheets) then #table({"Column1", "Column2"}, {})
+		              else Table.SelectRows(Sheets{0}[Data], each [Column1] = "Data as of report generated"),
+		        Result = if Table.IsEmpty(Hit) then null else fxToDateTime(Hit{0}[Column2])
+		    in
+		        Result
+
+	annotation PBI_ResultType = Function
+
+/// All XTB exports found in SourceFolder, one row per file.
+expression XtbWorkbooks =
+		let
+		    Files = Folder.Files(SourceFolder),
+		    Xlsx = Table.SelectRows(Files, each Text.Lower([Extension]) = ".xlsx" and not Text.StartsWith([Name], "~$")),
+		    WithBook = Table.AddColumn(Xlsx, "Book", each Excel.Workbook([Content], null, true)),
+		    Result = Table.SelectColumns(WithBook, {"Name", "Date modified", "Book"})
+		in
+		    Result
+
+	annotation PBI_ResultType = Table
+

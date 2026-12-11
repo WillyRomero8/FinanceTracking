@@ -1,0 +1,74 @@
+/// One row per ticker seen in any open position, closed position or cash operation.
+table Instrument
+
+	column Ticker
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: Ticker
+
+	column InstrumentName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: InstrumentName
+
+	/// Name plus ticker, unique (e.g. "Alphabet (GOOGL.US)").
+	column DisplayName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: DisplayName
+
+	column Symbol
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Symbol
+
+	/// Ticker suffix: US, NL, DE, ...
+	column Market
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Market
+
+	column Country
+		dataType: string
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+	/// Trading currency inferred from the market.
+	column Currency
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Currency
+
+	/// Held = still in the latest open positions snapshot.
+	column Status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status
+
+	partition Instrument = m
+		mode: import
+		source =
+				let
+				    FromOpen = Table.SelectColumns(OpenPositions, {"Ticker", "InstrumentName"}),
+				    FromClosed = Table.SelectColumns(ClosedPositions, {"Ticker", "InstrumentName"}),
+				    FromCash = Table.SelectColumns(CashOperations, {"Ticker", "InstrumentName"}),
+				    All = Table.Combine({FromOpen, FromClosed, FromCash}),
+				    NonBlank = Table.SelectRows(All, each [Ticker] <> null and [Ticker] <> ""),
+				    Grouped = Table.Group(NonBlank, {"Ticker"}, {{"InstrumentName", each List.First(List.RemoveNulls([InstrumentName])), type nullable text}}),
+				    AddDisplay = Table.AddColumn(Grouped, "DisplayName", each (if [InstrumentName] = null then "" else [InstrumentName] & " ") & "(" & [Ticker] & ")", type text),
+				    HasDot = (t as text) => Text.Contains(t, "."),
+				    AddSymbol = Table.AddColumn(AddDisplay, "Symbol", each if HasDot([Ticker]) then Text.BeforeDelimiter([Ticker], ".", {0, RelativePosition.FromEnd}) else [Ticker], type text),
+				    AddMarket = Table.AddColumn(AddSymbol, "Market", each if HasDot([Ticker]) then Text.AfterDelimiter([Ticker], ".", {0, RelativePosition.FromEnd}) else "N/A", type text),
+				    Countries = [US = "United States", NL = "Netherlands", DE = "Germany", FR = "France", UK = "United Kingdom",
+				                 ES = "Spain", IT = "Italy", PT = "Portugal", BE = "Belgium", CH = "Switzerland", DK = "Denmark",
+				                 SE = "Sweden", FI = "Finland", NO = "Norway", PL = "Poland", IE = "Ireland", CZ = "Czech Republic"],
+				    Currencies = [US = "USD", UK = "GBP", CH = "CHF", DK = "DKK", SE = "SEK", NO = "NOK", PL = "PLN", CZ = "CZK"],
+				    AddCountry = Table.AddColumn(AddMarket, "Country", each Record.FieldOrDefault(Countries, [Market], "Other"), type text),
+				    AddCurrency = Table.AddColumn(AddCountry, "Currency", each Record.FieldOrDefault(Currencies, [Market], "EUR"), type text),
+				    Held = List.Buffer(OpenPositions[Ticker]),
+				    AddStatus = Table.AddColumn(AddCurrency, "Status", each if List.Contains(Held, [Ticker]) then "Held" else "Closed", type text)
+				in
+				    AddStatus
+

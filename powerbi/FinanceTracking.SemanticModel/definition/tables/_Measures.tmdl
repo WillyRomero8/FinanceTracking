@@ -1,0 +1,227 @@
+/// All KPIs. Amounts are in EUR (the account currency).
+table _Measures
+
+	/// Current value of open positions; short (SELL) lots count negative. Matches XTB's "Open position value".
+	measure 'Market Value' = SUM ( OpenPositions[MarketValue] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 1. Portfolio
+
+	/// What the open positions cost when they were opened.
+	measure 'Cost Basis' = SUM ( OpenPositions[CostBasis] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 1. Portfolio
+
+	/// Matches XTB's "Open position profit" (includes CFD swap).
+	measure 'Unrealized P/L' = SUM ( OpenPositions[NetProfit] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 1. Portfolio
+
+	measure 'Unrealized P/L %' = DIVIDE ( [Unrealized P/L], [Cost Basis] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 1. Portfolio
+
+	/// Share of the total portfolio market value.
+	measure 'Portfolio Weight %' =
+			DIVIDE (
+			    [Market Value],
+			    CALCULATE ( [Market Value], REMOVEFILTERS ( OpenPositions ), REMOVEFILTERS ( Instrument ) )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 1. Portfolio
+
+	measure 'Holdings' = DISTINCTCOUNT ( OpenPositions[Ticker] )
+		formatString: #,0
+		displayFolder: 1. Portfolio
+
+	measure 'Open Lots' = COUNTROWS ( OpenPositions )
+		formatString: #,0
+		displayFolder: 1. Portfolio
+
+	measure 'CFD Margin Used' = SUM ( OpenPositions[Margin] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 1. Portfolio
+
+	measure 'Avg Days Held (Open)' = AVERAGE ( OpenPositions[DaysHeld] )
+		formatString: #,0
+		displayFolder: 1. Portfolio
+
+	measure 'Snapshot Date' = MAX ( OpenPositions[AsOf] )
+		formatString: yyyy-mm-dd hh:nn
+		displayFolder: 1. Portfolio
+
+	measure 'Realized P/L' = SUM ( ClosedPositions[ProfitLoss] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 2. Realized
+
+	measure 'Closed Trades' = COUNTROWS ( ClosedPositions )
+		formatString: #,0
+		displayFolder: 2. Realized
+
+	measure 'Winning Trades' = CALCULATE ( COUNTROWS ( ClosedPositions ), ClosedPositions[ProfitLoss] > 0 )
+		formatString: #,0
+		displayFolder: 2. Realized
+
+	measure 'Losing Trades' = CALCULATE ( COUNTROWS ( ClosedPositions ), ClosedPositions[ProfitLoss] < 0 )
+		formatString: #,0
+		displayFolder: 2. Realized
+
+	measure 'Win Rate' = DIVIDE ( [Winning Trades], [Closed Trades] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2. Realized
+
+	measure 'Gross Wins' = CALCULATE ( SUM ( ClosedPositions[ProfitLoss] ), ClosedPositions[ProfitLoss] > 0 )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 2. Realized
+
+	measure 'Gross Losses' = CALCULATE ( SUM ( ClosedPositions[ProfitLoss] ), ClosedPositions[ProfitLoss] < 0 )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 2. Realized
+
+	measure 'Avg Win' = DIVIDE ( [Gross Wins], [Winning Trades] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 2. Realized
+
+	measure 'Avg Loss' = DIVIDE ( [Gross Losses], [Losing Trades] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 2. Realized
+
+	/// Gross wins / |gross losses|. Above 1 means winners outweigh losers.
+	measure 'Profit Factor' = DIVIDE ( [Gross Wins], ABS ( [Gross Losses] ) )
+		formatString: 0.00
+		displayFolder: 2. Realized
+
+	measure 'Realized Return %' = DIVIDE ( [Realized P/L], SUM ( ClosedPositions[PurchaseValue] ) )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 2. Realized
+
+	measure 'Avg Holding Days (Closed)' = AVERAGE ( ClosedPositions[HoldingDays] )
+		formatString: #,0
+		displayFolder: 2. Realized
+
+	/// Dividends plus CFD dividend equivalents, before tax.
+	measure 'Dividends Gross' = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Dividends" )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 3. Income
+
+	/// Withholding tax plus CFD adjustment fees (negative).
+	measure 'Dividend Tax' = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Dividend tax" )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 3. Income
+
+	measure 'Dividends Net' = [Dividends Gross] + [Dividend Tax]
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 3. Income
+
+	measure 'Dividend Tax Rate' = DIVIDE ( - [Dividend Tax], [Dividends Gross] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3. Income
+
+	measure 'Interest Net' = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] IN { "Interest", "Interest tax" } )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 3. Income
+
+	measure 'Net Income' = [Dividends Net] + [Interest Net]
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 3. Income
+
+	measure 'Dividends Net YTD' = TOTALYTD ( [Dividends Net], Calendar[Date] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 3. Income
+
+	/// Net dividends over the 12 months up to the end of the selected period (or today).
+	measure 'Dividends Net LTM' =
+			VAR LastDay = MIN ( MAX ( Calendar[Date] ), TODAY () )
+			RETURN
+			    CALCULATE ( [Dividends Net], DATESINPERIOD ( Calendar[Date], LastDay, -12, MONTH ) )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 3. Income
+
+	/// Net dividends of the last 12 months / cost basis of current holdings.
+	measure 'Yield on Cost (LTM)' = DIVIDE ( [Dividends Net LTM], [Cost Basis] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3. Income
+
+	measure 'Dividend Payments' = CALCULATE ( COUNTROWS ( CashOperations ), CashOperations[OperationGroup] = "Dividends" )
+		formatString: #,0
+		displayFolder: 3. Income
+
+	measure 'Deposits' = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Deposits" )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 4. Cash flow
+
+	measure 'Withdrawals' = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Withdrawals" )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 4. Cash flow
+
+	measure 'Net Deposits' = [Deposits] + [Withdrawals]
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 4. Cash flow
+
+	/// Cash spent on stock purchases (shown positive).
+	measure 'Buys' = - CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Buys" )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 4. Cash flow
+
+	measure 'Sells' = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Sells" )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 4. Cash flow
+
+	measure 'Net Invested' = [Buys] - [Sells]
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 4. Cash flow
+
+	/// SEC fees, commissions and other fees (negative).
+	measure 'Fees' = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Fees" )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 4. Cash flow
+
+	/// Net change in cash over the period (all operations).
+	measure 'Net Cash Movement' = SUM ( CashOperations[Amount] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 4. Cash flow
+
+	measure 'Cumulative Net Deposits' =
+			VAR LastDay = MAX ( Calendar[Date] )
+			RETURN
+			    CALCULATE ( [Net Deposits], REMOVEFILTERS ( Calendar ), Calendar[Date] <= LastDay )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 4. Cash flow
+
+	/// Current unrealized P/L + realized P/L + net income + fees for the selected period.
+	measure 'Total P/L' = [Unrealized P/L] + [Realized P/L] + [Net Income] + [Fees]
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 5. Performance
+
+	measure 'Cumulative Realized P/L' =
+			VAR LastDay = MAX ( Calendar[Date] )
+			RETURN
+			    CALCULATE ( [Realized P/L], REMOVEFILTERS ( Calendar ), Calendar[Date] <= LastDay )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 5. Performance
+
+	measure 'Cumulative Net Income' =
+			VAR LastDay = MAX ( Calendar[Date] )
+			RETURN
+			    CALCULATE ( [Net Income], REMOVEFILTERS ( Calendar ), Calendar[Date] <= LastDay )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 5. Performance
+
+	/// Realized P/L plus net income: the money the portfolio has actually produced in the period.
+	measure 'Realized Gains + Income' = [Realized P/L] + [Net Income] + [Fees]
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: 5. Performance
+
+	column Placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+

@@ -1,0 +1,18 @@
+{
+  "config": "{\"version\":\"5.43\",\"activeSectionIndex\":0}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Overview",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSectionOverview",
+      "ordinal": 0,
+      "visualContainers": [],
+      "width": 1280.00
+    }
+  ]
+}

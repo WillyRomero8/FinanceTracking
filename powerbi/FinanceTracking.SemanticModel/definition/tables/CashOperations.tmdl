@@ -1,0 +1,104 @@
+/// Every cash movement in the account (EUR): deposits, dividends, taxes, interest, buys/sells, fees.
+table CashOperations
+
+	column OperationID
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: OperationID
+
+	/// Type as given by XTB (Dividend, Withholding tax, Deposit, ...).
+	column Type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Type
+
+	/// Grouping of Type used by the measures: Dividends, Dividend tax, Interest, Interest tax, Deposits, Withdrawals, Buys, Sells, Fees, Other.
+	column OperationGroup
+		dataType: string
+		summarizeBy: none
+		sourceColumn: OperationGroup
+
+	column Ticker
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ticker
+
+	column InstrumentName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: InstrumentName
+
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Category
+
+	column OperationTime
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		summarizeBy: none
+		sourceColumn: OperationTime
+
+	column OperationDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: OperationDate
+
+	/// Amount in EUR: positive = money in, negative = money out.
+	column Amount
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Amount
+
+	column Comment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Comment
+
+	column PositionID
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: PositionID
+
+	partition CashOperations = m
+		mode: import
+		source =
+				let
+				    Tables = Table.AddColumn(XtbWorkbooks, "T", each fxXtbSheet([Book], "Cash Operations", "Type", "Instrument")),
+				    Combined = Table.Combine(Tables[T]),
+				    // drops the "Total" row at the bottom
+				    Rows = Table.SelectRows(Combined, each [Type] <> null and [Type] <> "Total" and [ID] <> null),
+				    Renamed = Table.RenameColumns(Rows, {
+				        {"Instrument", "InstrumentName"}, {"ID", "OperationID"}, {"Position ID", "PositionID"}, {"Time", "OperationTime"}
+				    }, MissingField.Ignore),
+				    Kept = Table.SelectColumns(Renamed, {
+				        "OperationID", "Type", "Ticker", "InstrumentName", "Category", "OperationTime", "Amount", "Comment", "PositionID"
+				    }, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Kept, "", null, Replacer.ReplaceValue, {"Ticker", "InstrumentName", "Category", "PositionID"}),
+				    Dates = Table.TransformColumns(Blanks, {{"OperationTime", fxToDateTime, type nullable datetime}}),
+				    Typed = Table.TransformColumnTypes(Dates, {
+				        {"OperationID", Int64.Type}, {"Type", type text}, {"Ticker", type text}, {"InstrumentName", type text},
+				        {"Category", type text}, {"Amount", type number}, {"Comment", type text}, {"PositionID", Int64.Type}
+				    }, "en-US"),
+				    // the same operation can appear in several overlapping exports
+				    Distinct = Table.Distinct(Typed, {"OperationID"}),
+				    AddDate = Table.AddColumn(Distinct, "OperationDate", each if [OperationTime] = null then null else DateTime.Date([OperationTime]), type nullable date),
+				    AddGroup = Table.AddColumn(AddDate, "OperationGroup", each
+				        let t = [Type] in
+				        if t = "Deposit" then "Deposits"
+				        else if t = "Withdrawal" then "Withdrawals"
+				        else if t = "Dividend" or t = "Dividend equivalent" then "Dividends"
+				        else if t = "Withholding tax" or t = "Adjustment fee" then "Dividend tax"
+				        else if t = "Free funds interest" then "Interest"
+				        else if t = "Free funds interest tax" then "Interest tax"
+				        else if t = "Stock purchase" then "Buys"
+				        else if t = "Stock sell" then "Sells"
+				        else if Text.Contains(Text.Lower(t), "fee") or Text.Contains(Text.Lower(t), "commission") then "Fees"
+				        else "Other", type text)
+				in
+				    AddGroup
+
