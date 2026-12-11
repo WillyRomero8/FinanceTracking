@@ -1,48 +1,58 @@
 /// Date table, from the start of the year of the oldest date in the data to the end of the current year.
 table Calendar
+	lineageTag: 4782d029-080c-4841-938c-92388e43b733
 	dataCategory: Time
 
 	column Date
 		dataType: dateTime
 		isKey
 		formatString: yyyy-mm-dd
+		lineageTag: e48ac5f1-43c4-46de-a314-cd4570905ad1
 		summarizeBy: none
 		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column Year
 		dataType: int64
 		formatString: 0
+		lineageTag: ce0f89f5-cfa7-4964-93a7-37aecea441b0
 		summarizeBy: none
 		sourceColumn: Year
 
 	column Quarter
 		dataType: string
+		lineageTag: 471de52b-f592-4a59-b3f1-c3e76808b0ee
 		summarizeBy: none
 		sourceColumn: Quarter
 
 	column MonthNumber
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
+		lineageTag: 72181173-1e74-4232-b5f6-92cb2903f0ae
 		summarizeBy: none
 		sourceColumn: MonthNumber
 
 	column Month
 		dataType: string
+		lineageTag: 8ffd91e2-3492-43c3-a033-4d432cdec1e9
 		summarizeBy: none
 		sourceColumn: Month
 		sortByColumn: MonthNumber
 
 	column YearMonthNumber
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
+		lineageTag: 0e671412-13f7-48a1-abf1-dc082c17b555
 		summarizeBy: none
 		sourceColumn: YearMonthNumber
 
 	/// e.g. 2026-03
 	column YearMonth
 		dataType: string
+		lineageTag: 7537cb20-de1b-4ba2-849d-d235f3453aaf
 		summarizeBy: none
 		sourceColumn: YearMonth
 		sortByColumn: YearMonthNumber
@@ -50,8 +60,11 @@ table Calendar
 	column MonthStart
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: d895f2e2-2599-4d64-b3ed-1c95013744f1
 		summarizeBy: none
 		sourceColumn: MonthStart
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition Calendar = m
 		mode: import

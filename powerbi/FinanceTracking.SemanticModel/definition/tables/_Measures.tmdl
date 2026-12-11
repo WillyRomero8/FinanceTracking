@@ -1,24 +1,29 @@
 /// All KPIs. Amounts are in EUR (the account currency).
 table _Measures
+	lineageTag: 7416050f-67a1-48ac-9e27-3d77785b5c4d
 
 	/// Current value of open positions; short (SELL) lots count negative. Matches XTB's "Open position value".
 	measure 'Market Value' = SUM ( OpenPositions[MarketValue] )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 1. Portfolio
+		lineageTag: a0b1b9b1-b292-4345-a672-8da487df38f7
 
 	/// What the open positions cost when they were opened.
 	measure 'Cost Basis' = SUM ( OpenPositions[CostBasis] )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 1. Portfolio
+		lineageTag: 3f90afe7-b0d5-4ead-a53f-0128268db7cd
 
 	/// Matches XTB's "Open position profit" (includes CFD swap).
 	measure 'Unrealized P/L' = SUM ( OpenPositions[NetProfit] )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 1. Portfolio
+		lineageTag: 861e2ba2-9807-477b-9d33-b4e88283189e
 
 	measure 'Unrealized P/L %' = DIVIDE ( [Unrealized P/L], [Cost Basis] )
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: 1. Portfolio
+		lineageTag: 57299680-89cb-4916-9a2e-70974d26540e
 
 	/// Share of the total portfolio market value.
 	measure 'Portfolio Weight %' =
@@ -28,110 +33,136 @@ table _Measures
 			)
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: 1. Portfolio
+		lineageTag: bcc5e6dd-5222-4093-9290-dc7f30e5279b
 
 	/// Logo of the selected instrument, for card visuals.
 	measure 'Selected Logo' = SELECTEDVALUE ( Instrument[LogoUrl] )
-		dataCategory: ImageUrl
 		displayFolder: 1. Portfolio
+		lineageTag: be6d61a6-47d9-4c57-aa74-af4c6dfab142
+		dataCategory: ImageUrl
 
-	measure 'Holdings' = DISTINCTCOUNT ( OpenPositions[Ticker] )
+	measure Holdings = DISTINCTCOUNT ( OpenPositions[Ticker] )
 		formatString: #,0
 		displayFolder: 1. Portfolio
+		lineageTag: c4c9e890-ad18-49fc-aea9-c3f1caa794e2
 
 	measure 'Open Lots' = COUNTROWS ( OpenPositions )
 		formatString: #,0
 		displayFolder: 1. Portfolio
+		lineageTag: a33b7cde-6c5f-439e-95f1-2c517d1269d0
 
 	measure 'CFD Margin Used' = SUM ( OpenPositions[Margin] )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 1. Portfolio
+		lineageTag: c3eea35f-4f0f-49b7-9cd5-ac65e586ec1a
 
 	measure 'Avg Days Held (Open)' = AVERAGE ( OpenPositions[DaysHeld] )
 		formatString: #,0
 		displayFolder: 1. Portfolio
+		lineageTag: b7783dd8-faf8-4ae5-91aa-127cb166020b
 
 	measure 'Snapshot Date' = MAX ( OpenPositions[AsOf] )
 		formatString: yyyy-mm-dd hh:nn
 		displayFolder: 1. Portfolio
+		lineageTag: 980c7a1b-2c1a-413d-8074-ffd53f01b458
 
 	measure 'Realized P/L' = SUM ( ClosedPositions[ProfitLoss] )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 2. Realized
+		lineageTag: 1b9c1df6-7e0a-4fec-8901-a81c02bce967
 
 	measure 'Closed Trades' = COUNTROWS ( ClosedPositions )
 		formatString: #,0
 		displayFolder: 2. Realized
+		lineageTag: 6a6a58b8-91e9-408f-bc3d-e0260114378a
 
 	measure 'Winning Trades' = CALCULATE ( COUNTROWS ( ClosedPositions ), ClosedPositions[ProfitLoss] > 0 )
 		formatString: #,0
 		displayFolder: 2. Realized
+		lineageTag: 5e50e73e-7eca-4a16-821c-60c53db4a354
 
 	measure 'Losing Trades' = CALCULATE ( COUNTROWS ( ClosedPositions ), ClosedPositions[ProfitLoss] < 0 )
 		formatString: #,0
 		displayFolder: 2. Realized
+		lineageTag: 35e76204-f05f-41a0-9af3-a174c1b5d3a3
 
 	measure 'Win Rate' = DIVIDE ( [Winning Trades], [Closed Trades] )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: 2. Realized
+		lineageTag: 25994300-5a72-46f1-89b2-2de1b3522608
 
 	measure 'Gross Wins' = CALCULATE ( SUM ( ClosedPositions[ProfitLoss] ), ClosedPositions[ProfitLoss] > 0 )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 2. Realized
+		lineageTag: 9ba31a9f-75f1-4f0a-bf2d-cb80574e41be
 
 	measure 'Gross Losses' = CALCULATE ( SUM ( ClosedPositions[ProfitLoss] ), ClosedPositions[ProfitLoss] < 0 )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 2. Realized
+		lineageTag: 46756e16-012c-4df6-9c80-8a030dfa61b2
 
 	measure 'Avg Win' = DIVIDE ( [Gross Wins], [Winning Trades] )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 2. Realized
+		lineageTag: 70e835e7-9a70-4cde-a822-234c58643a78
 
 	measure 'Avg Loss' = DIVIDE ( [Gross Losses], [Losing Trades] )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 2. Realized
+		lineageTag: de0ce694-9f3b-4bde-9adb-919e4a557d55
 
 	/// Gross wins / |gross losses|. Above 1 means winners outweigh losers.
 	measure 'Profit Factor' = DIVIDE ( [Gross Wins], ABS ( [Gross Losses] ) )
 		formatString: 0.00
 		displayFolder: 2. Realized
+		lineageTag: d9881e4d-2f35-4e28-89ca-fb92d4bd17ac
 
 	measure 'Realized Return %' = DIVIDE ( [Realized P/L], SUM ( ClosedPositions[PurchaseValue] ) )
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: 2. Realized
+		lineageTag: 25ed5432-e56e-452e-ac78-e51bbc8275ca
 
 	measure 'Avg Holding Days (Closed)' = AVERAGE ( ClosedPositions[HoldingDays] )
 		formatString: #,0
 		displayFolder: 2. Realized
+		lineageTag: 5cbd3a75-0462-4d23-bf7f-c0847ce9d5c6
 
 	/// Dividends plus CFD dividend equivalents, before tax.
 	measure 'Dividends Gross' = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Dividends" )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 3. Income
+		lineageTag: 31b972d7-6248-429c-bb28-398c3606503f
 
 	/// Withholding tax plus CFD adjustment fees (negative).
 	measure 'Dividend Tax' = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Dividend tax" )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 3. Income
+		lineageTag: 1eedd358-12dc-40e8-b23d-5644678a07ee
 
 	measure 'Dividends Net' = [Dividends Gross] + [Dividend Tax]
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 3. Income
+		lineageTag: 648ea684-ac73-4d8d-a685-e4858e6e4116
 
 	measure 'Dividend Tax Rate' = DIVIDE ( - [Dividend Tax], [Dividends Gross] )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: 3. Income
+		lineageTag: 8f93ac46-46f5-4c7c-b8e3-9c2bd8052712
 
 	measure 'Interest Net' = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] IN { "Interest", "Interest tax" } )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 3. Income
+		lineageTag: f9fb5236-3241-4711-bcd3-f65f60d72be8
 
 	measure 'Net Income' = [Dividends Net] + [Interest Net]
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 3. Income
+		lineageTag: e4989880-8236-4698-8a0d-48c9ab4979d2
 
 	measure 'Dividends Net YTD' = TOTALYTD ( [Dividends Net], Calendar[Date] )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 3. Income
+		lineageTag: 753caada-730a-48ae-a67a-b6354451b2d9
 
 	/// Net dividends over the 12 months up to the end of the selected period (or today).
 	measure 'Dividends Net LTM' =
@@ -140,50 +171,61 @@ table _Measures
 			    CALCULATE ( [Dividends Net], DATESINPERIOD ( Calendar[Date], LastDay, -12, MONTH ) )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 3. Income
+		lineageTag: 516c6017-4362-46db-8730-9daace815af0
 
 	/// Net dividends of the last 12 months / cost basis of current holdings.
 	measure 'Yield on Cost (LTM)' = DIVIDE ( [Dividends Net LTM], [Cost Basis] )
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: 3. Income
+		lineageTag: cc7b9017-5316-434c-b7d8-3881501fc72c
 
 	measure 'Dividend Payments' = CALCULATE ( COUNTROWS ( CashOperations ), CashOperations[OperationGroup] = "Dividends" )
 		formatString: #,0
 		displayFolder: 3. Income
+		lineageTag: cae39892-6303-46cf-af9e-1e357a0f3fa3
 
-	measure 'Deposits' = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Deposits" )
+	measure Deposits = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Deposits" )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 4. Cash flow
+		lineageTag: b614ffb3-446a-42ff-a0cd-e8dfa350d262
 
-	measure 'Withdrawals' = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Withdrawals" )
+	measure Withdrawals = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Withdrawals" )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 4. Cash flow
+		lineageTag: 220fe0f9-0c46-4d85-b43c-f9b26733dcb7
 
 	measure 'Net Deposits' = [Deposits] + [Withdrawals]
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 4. Cash flow
+		lineageTag: 6c17973d-6de3-4ea8-b783-f9d8d606e215
 
 	/// Cash spent on stock purchases (shown positive).
-	measure 'Buys' = - CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Buys" )
+	measure Buys = - CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Buys" )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 4. Cash flow
+		lineageTag: 995d0195-1153-41b0-af34-de61bdfc8719
 
-	measure 'Sells' = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Sells" )
+	measure Sells = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Sells" )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 4. Cash flow
+		lineageTag: 0254ff39-1b4b-452e-9f10-ce1d79dcbde6
 
 	measure 'Net Invested' = [Buys] - [Sells]
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 4. Cash flow
+		lineageTag: 4a921c84-39dc-48ed-b50e-1ae278ad6ac9
 
 	/// SEC fees, commissions and other fees (negative).
-	measure 'Fees' = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Fees" )
+	measure Fees = CALCULATE ( SUM ( CashOperations[Amount] ), CashOperations[OperationGroup] = "Fees" )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 4. Cash flow
+		lineageTag: 2382a40f-792a-4c8d-ab2b-6a57e9e68ee5
 
 	/// Net change in cash over the period (all operations).
 	measure 'Net Cash Movement' = SUM ( CashOperations[Amount] )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 4. Cash flow
+		lineageTag: f910e884-d874-43ae-88c5-12676cbb8015
 
 	measure 'Cumulative Net Deposits' =
 			VAR LastDay = MAX ( Calendar[Date] )
@@ -191,11 +233,13 @@ table _Measures
 			    CALCULATE ( [Net Deposits], REMOVEFILTERS ( Calendar ), Calendar[Date] <= LastDay )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 4. Cash flow
+		lineageTag: 55f02ab4-76f2-4239-a712-342914b1b979
 
 	/// Current unrealized P/L + realized P/L + net income + fees for the selected period.
 	measure 'Total P/L' = [Unrealized P/L] + [Realized P/L] + [Net Income] + [Fees]
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 5. Performance
+		lineageTag: f6363484-0f59-4ed4-8bd0-2c9add64717a
 
 	measure 'Cumulative Realized P/L' =
 			VAR LastDay = MAX ( Calendar[Date] )
@@ -203,6 +247,7 @@ table _Measures
 			    CALCULATE ( [Realized P/L], REMOVEFILTERS ( Calendar ), Calendar[Date] <= LastDay )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 5. Performance
+		lineageTag: 9cf9c3cd-a176-403e-8adc-fb1fe9f9a89d
 
 	measure 'Cumulative Net Income' =
 			VAR LastDay = MAX ( Calendar[Date] )
@@ -210,15 +255,18 @@ table _Measures
 			    CALCULATE ( [Net Income], REMOVEFILTERS ( Calendar ), Calendar[Date] <= LastDay )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 5. Performance
+		lineageTag: 73bd07b0-f445-4daa-9875-54e41320f663
 
 	/// Realized P/L plus net income: the money the portfolio has actually produced in the period.
 	measure 'Realized Gains + Income' = [Realized P/L] + [Net Income] + [Fees]
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: 5. Performance
+		lineageTag: ae71f94d-07f8-418e-b65f-7a217dad3c73
 
 	column Placeholder
 		dataType: string
 		isHidden
+		lineageTag: 07eb7425-fbd5-4b7b-bfef-283dd898b664
 		summarizeBy: none
 		sourceColumn: Placeholder
 

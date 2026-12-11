@@ -3,10 +3,15 @@ model Model
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	discourageImplicitMeasures
 	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
 
-	annotation __PBI_TimeIntelligenceEnabled = 0
+annotation __PBI_TimeIntelligenceEnabled = 0
 
-	annotation PBI_QueryOrder = ["SourceFolder","fxToDateTime","fxXtbSheetData","fxXtbSheet","fxXtbAsOf","XtbWorkbooks","ClosedPositions","CashOperations","OpenPositions","Instrument","Calendar","_Measures"]
+annotation PBI_QueryOrder = ["SourceFolder","fxToDateTime","fxXtbSheetData","fxXtbSheet","fxXtbAsOf","XtbWorkbooks","ClosedPositions","CashOperations","OpenPositions","Instrument","Calendar","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table _Measures
 ref table OpenPositions

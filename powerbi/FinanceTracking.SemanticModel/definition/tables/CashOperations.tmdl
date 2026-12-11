@@ -1,66 +1,80 @@
 /// Every cash movement in the account (EUR): deposits, dividends, taxes, interest, buys/sells, fees.
 table CashOperations
+	lineageTag: 6bb711e8-9821-44f4-9d48-c68ac4d04d43
 
 	column OperationID
 		dataType: int64
 		formatString: 0
+		lineageTag: f9714f81-4c5e-4460-86ee-955c733f0c7b
 		summarizeBy: none
 		sourceColumn: OperationID
 
 	/// Type as given by XTB (Dividend, Withholding tax, Deposit, ...).
 	column Type
 		dataType: string
+		lineageTag: 5ac25e9d-ca9f-488c-8af0-bebd6b3f49b0
 		summarizeBy: none
 		sourceColumn: Type
 
 	/// Grouping of Type used by the measures: Dividends, Dividend tax, Interest, Interest tax, Deposits, Withdrawals, Buys, Sells, Fees, Other.
 	column OperationGroup
 		dataType: string
+		lineageTag: 19986fef-8602-4325-b6cd-c6d51acd1f4d
 		summarizeBy: none
 		sourceColumn: OperationGroup
 
 	column Ticker
 		dataType: string
+		lineageTag: 2c01cb8f-3f50-4c34-a78f-47bd46061d2d
 		summarizeBy: none
 		sourceColumn: Ticker
 
 	column InstrumentName
 		dataType: string
+		lineageTag: 09145b49-9602-4c8a-81a0-eab0dc0c1104
 		summarizeBy: none
 		sourceColumn: InstrumentName
 
 	column Category
 		dataType: string
+		lineageTag: ce74215a-9596-41e6-a066-2b55bd233d02
 		summarizeBy: none
 		sourceColumn: Category
 
 	column OperationTime
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 1514fd6f-13d1-4c9d-8459-ac66ccfbd060
 		summarizeBy: none
 		sourceColumn: OperationTime
 
 	column OperationDate
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: 135fb3cf-9675-4798-be2f-712c27350a5c
 		summarizeBy: none
 		sourceColumn: OperationDate
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	/// Amount in EUR: positive = money in, negative = money out.
 	column Amount
 		dataType: double
 		formatString: #,0.00
+		lineageTag: da4e1e9f-e18a-4819-8da3-a7fcb0740eb4
 		summarizeBy: sum
 		sourceColumn: Amount
 
 	column Comment
 		dataType: string
+		lineageTag: 86f27cb6-38c6-4940-9b85-dab7599f9baf
 		summarizeBy: none
 		sourceColumn: Comment
 
 	column PositionID
 		dataType: int64
 		formatString: 0
+		lineageTag: 8894d622-b48f-453c-8bea-ce55c90260ed
 		summarizeBy: none
 		sourceColumn: PositionID
 
@@ -101,4 +115,6 @@ table CashOperations
 				        else "Other", type text)
 				in
 				    AddGroup
+
+	annotation PBI_ResultType = Table
 

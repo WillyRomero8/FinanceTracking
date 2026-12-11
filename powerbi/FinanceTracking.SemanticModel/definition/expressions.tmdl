@@ -1,5 +1,6 @@
 /// Folder that holds the XTB Excel exports (every .xlsx in it is loaded).
 expression SourceFolder = "C:\Users\guill\FinanceTracking\src" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 3d53bc3a-6618-41bc-a0e6-15842e8cec1c
 
 	annotation PBI_ResultType = Text
 
@@ -9,6 +10,7 @@ expression fxToDateTime =
 		    if v = null or v = "" then null
 		    else if v is number then #datetime(1899, 12, 30, 0, 0, 0) + Duration.From(v)
 		    else DateTime.From(v)
+	lineageTag: 6692025b-89d9-4437-990c-a81683a1d8cd
 
 	annotation PBI_ResultType = Function
 
@@ -24,6 +26,7 @@ expression fxXtbSheetData =
 		            else Matches{0}[Data]
 		    in
 		        Result
+	lineageTag: 82fd3962-4529-47ed-8431-fab5db92f3c7
 
 	annotation PBI_ResultType = Function
 
@@ -38,6 +41,7 @@ expression fxXtbSheet =
 		        Promoted = Table.PromoteHeaders(Skipped, [PromoteAllScalars = true])
 		    in
 		        Promoted
+	lineageTag: ca93655a-7527-4a89-8635-064c8aa9c1cf
 
 	annotation PBI_ResultType = Function
 
@@ -50,6 +54,7 @@ expression fxXtbAsOf =
 		        Result = if Table.IsEmpty(Hit) then null else fxToDateTime(Hit{0}[Column2])
 		    in
 		        Result
+	lineageTag: 04f3a2c0-9ec0-4ff9-9e44-a58606bfff29
 
 	annotation PBI_ResultType = Function
 
@@ -58,10 +63,12 @@ expression XtbWorkbooks =
 		let
 		    Files = Folder.Files(SourceFolder),
 		    Xlsx = Table.SelectRows(Files, each Text.Lower([Extension]) = ".xlsx" and not Text.StartsWith([Name], "~$")),
-		    WithBook = Table.AddColumn(Xlsx, "Book", each Excel.Workbook([Content], null, true)),
+		    // read each file into memory once, so parallel table loads don't keep it open and lock each other out
+		    WithBook = Table.AddColumn(Xlsx, "Book", each Excel.Workbook(Binary.Buffer(File.Contents([Folder Path] & [Name])), null, true)),
 		    Result = Table.SelectColumns(WithBook, {"Name", "Date modified", "Book"})
 		in
 		    Result
+	lineageTag: f4ed3a48-389a-4f11-a1b5-916641412896
 
 	annotation PBI_ResultType = Table
 

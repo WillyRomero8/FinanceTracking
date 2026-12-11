@@ -1,37 +1,44 @@
 /// Snapshot of open lots from the most recent export (one row per open position ID).
 table OpenPositions
+	lineageTag: e4100963-3c16-4afe-b0fc-9cef2684dbfd
 
 	column PositionID
 		dataType: int64
 		formatString: 0
+		lineageTag: 799f8640-7049-4e0b-b49b-27b3cd21b00c
 		summarizeBy: none
 		sourceColumn: PositionID
 
 	column Ticker
 		dataType: string
+		lineageTag: c06aa140-61a0-4e7b-9fb5-9ab1dc407a0b
 		summarizeBy: none
 		sourceColumn: Ticker
 
 	column InstrumentName
 		dataType: string
+		lineageTag: 7d5c087c-d600-4bbb-a1cd-3aadd7a43bc5
 		summarizeBy: none
 		sourceColumn: InstrumentName
 
 	/// STOCK or CFD
 	column Category
 		dataType: string
+		lineageTag: d9a67161-884c-4e8b-a6cd-fc2673934232
 		summarizeBy: none
 		sourceColumn: Category
 
 	/// BUY or SELL
 	column Side
 		dataType: string
+		lineageTag: 90c64afa-eb5c-4ea7-baa1-5f202aad11ee
 		summarizeBy: none
 		sourceColumn: Side
 
 	column Volume
 		dataType: double
 		formatString: #,0.####
+		lineageTag: bd7e2886-e25c-4f23-be15-2d1ef8ab0fdf
 		summarizeBy: sum
 		sourceColumn: Volume
 
@@ -39,6 +46,7 @@ table OpenPositions
 	column Value
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 34d87e46-12e0-420d-8504-94cc444dfb4c
 		summarizeBy: sum
 		sourceColumn: Value
 
@@ -46,6 +54,7 @@ table OpenPositions
 	column MarketValue
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 686b1384-7f9c-4c96-9c95-30f2c162c03c
 		summarizeBy: sum
 		sourceColumn: MarketValue
 
@@ -53,36 +62,44 @@ table OpenPositions
 	column CostBasis
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 603bf110-16a2-4883-83f7-da979b253ed2
 		summarizeBy: sum
 		sourceColumn: CostBasis
 
 	column CurrentPrice
 		dataType: double
 		formatString: #,0.00##
+		lineageTag: 702f5429-9fc5-4568-bfd9-5add11722701
 		summarizeBy: none
 		sourceColumn: CurrentPrice
 
 	column OpenPrice
 		dataType: double
 		formatString: #,0.00##
+		lineageTag: 77572438-50e6-435e-8e89-87807bcc60cc
 		summarizeBy: none
 		sourceColumn: OpenPrice
 
 	column OpenTime
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 80d9f527-7817-4c52-896c-662529d602de
 		summarizeBy: none
 		sourceColumn: OpenTime
 
 	column OpenDate
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: c05fe91e-15da-4120-b903-31fd03546d89
 		summarizeBy: none
 		sourceColumn: OpenDate
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column DaysHeld
 		dataType: int64
 		formatString: #,0
+		lineageTag: 5e6d4cef-b6e3-4949-b3f1-76b484678e53
 		summarizeBy: none
 		sourceColumn: DaysHeld
 
@@ -90,48 +107,56 @@ table OpenPositions
 	column NetProfit
 		dataType: double
 		formatString: #,0.00
+		lineageTag: c126d87d-b9ae-48f4-8eb5-07f5e220dbea
 		summarizeBy: sum
 		sourceColumn: NetProfit
 
 	column NetProfitPct
 		dataType: double
 		formatString: 0.00%
+		lineageTag: 18299247-633a-42a1-a531-e9572c6dd70d
 		summarizeBy: none
 		sourceColumn: NetProfitPct
 
 	column GrossProfit
 		dataType: double
 		formatString: #,0.00
+		lineageTag: c285be58-b2a2-44ee-9ebd-ec5c37217378
 		summarizeBy: sum
 		sourceColumn: GrossProfit
 
 	column Margin
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 6afea40a-805d-42bd-89a7-cd86a0cde9f4
 		summarizeBy: sum
 		sourceColumn: Margin
 
 	column OpenCommission
 		dataType: double
 		formatString: #,0.00
+		lineageTag: ab4f3b87-eef7-4d6f-b7f3-4127ace9d41f
 		summarizeBy: sum
 		sourceColumn: OpenCommission
 
 	column Swap
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 28b83412-c950-4735-b594-3d065b3895b2
 		summarizeBy: sum
 		sourceColumn: Swap
 
 	column Rollover
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 8bd6b0ca-00a0-4c33-9e99-728a5dad0c27
 		summarizeBy: sum
 		sourceColumn: Rollover
 
 	column AsOf
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn
+		lineageTag: acd5995d-6b5d-46e4-b7fb-d0cbd3a39a0d
 		summarizeBy: none
 		sourceColumn: AsOf
 
@@ -177,4 +202,6 @@ table OpenPositions
 				    AddDays = Table.AddColumn(AddOpenDate, "DaysHeld", each if [OpenTime] = null or [AsOf] = null then null else Duration.Days([AsOf] - [OpenTime]), Int64.Type)
 				in
 				    AddDays
+
+	annotation PBI_ResultType = Table
 

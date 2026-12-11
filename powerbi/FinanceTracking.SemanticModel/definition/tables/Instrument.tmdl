@@ -1,36 +1,43 @@
 /// One row per ticker seen in any open position, closed position or cash operation.
 table Instrument
+	lineageTag: f9b28b40-1016-466f-ad2f-4ad136294692
 
 	column Ticker
 		dataType: string
 		isKey
+		lineageTag: 9ad62702-15b9-4b91-ab9e-232b0fbb7fec
 		summarizeBy: none
 		sourceColumn: Ticker
 
 	column InstrumentName
 		dataType: string
+		lineageTag: 7b5e88fd-18ac-45f7-8124-4e2636fd7e76
 		summarizeBy: none
 		sourceColumn: InstrumentName
 
 	/// Name plus ticker, unique (e.g. "Alphabet (GOOGL.US)").
 	column DisplayName
 		dataType: string
+		lineageTag: 7148ae9b-9f58-4178-9b2b-1157c33b42dd
 		summarizeBy: none
 		sourceColumn: DisplayName
 
 	column Symbol
 		dataType: string
+		lineageTag: 568b1be7-a7f6-4912-80c8-ffb31b0997db
 		summarizeBy: none
 		sourceColumn: Symbol
 
 	/// Ticker suffix: US, NL, DE, ...
 	column Market
 		dataType: string
+		lineageTag: 15a84f0e-e203-4f6e-9174-1bbdb2d7e368
 		summarizeBy: none
 		sourceColumn: Market
 
 	column Country
 		dataType: string
+		lineageTag: 68b2c711-5b76-4e55-b3bf-92b372d929ca
 		dataCategory: Country
 		summarizeBy: none
 		sourceColumn: Country
@@ -38,30 +45,35 @@ table Instrument
 	/// Trading currency inferred from the market.
 	column Currency
 		dataType: string
+		lineageTag: 0e3ad279-c424-4796-8230-878ed117a203
 		summarizeBy: none
 		sourceColumn: Currency
 
 	/// Held = still in the latest open positions snapshot.
 	column Status
 		dataType: string
+		lineageTag: d6eab4ad-4147-4a84-9990-0876fd428cce
 		summarizeBy: none
 		sourceColumn: Status
 
 	/// From src\instrument_info.csv, "Unclassified" if missing.
 	column Sector
 		dataType: string
+		lineageTag: 4cf63f4f-0025-4e09-8348-fc98ef49f44e
 		summarizeBy: none
 		sourceColumn: Sector
 
 	/// Stock / ETF, from src\instrument_info.csv.
 	column AssetClass
 		dataType: string
+		lineageTag: e9941621-3750-4f8a-a1e9-9ad4b78e0d4e
 		summarizeBy: none
 		sourceColumn: AssetClass
 
 	/// Company logo. From src\instrument_info.csv, or by ticker symbol if missing.
 	column LogoUrl
 		dataType: string
+		lineageTag: 6d4ff67c-1ac6-492d-a474-a531ff53e76f
 		dataCategory: ImageUrl
 		summarizeBy: none
 		sourceColumn: LogoUrl

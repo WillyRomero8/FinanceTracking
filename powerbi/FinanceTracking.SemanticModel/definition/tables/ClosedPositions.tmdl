@@ -1,77 +1,95 @@
 /// Closed lots from all exports (partial closes are separate rows).
 table ClosedPositions
+	lineageTag: 7df70e38-4034-4aed-b852-a2b2ebfd6e10
 
 	column PositionID
 		dataType: int64
 		formatString: 0
+		lineageTag: 56ca72a8-53b4-49bb-87da-a5d723e236cf
 		summarizeBy: none
 		sourceColumn: PositionID
 
 	column Ticker
 		dataType: string
+		lineageTag: 3428ff37-288f-428a-89d0-186d3de7d99b
 		summarizeBy: none
 		sourceColumn: Ticker
 
 	column InstrumentName
 		dataType: string
+		lineageTag: 8b87c57c-6232-43e1-8bf3-f27904d1204c
 		summarizeBy: none
 		sourceColumn: InstrumentName
 
 	column Category
 		dataType: string
+		lineageTag: a25338ef-24bf-4960-83de-d11f5075a286
 		summarizeBy: none
 		sourceColumn: Category
 
 	column Side
 		dataType: string
+		lineageTag: a2431f1b-0413-4fb8-a6e1-43da1e66faf4
 		summarizeBy: none
 		sourceColumn: Side
 
 	column Volume
 		dataType: double
 		formatString: #,0.####
+		lineageTag: 6350505a-da21-4de9-8996-8c471dee4f92
 		summarizeBy: sum
 		sourceColumn: Volume
 
 	column OpenPrice
 		dataType: double
 		formatString: #,0.00##
+		lineageTag: c9486417-2aa1-4223-94ca-f3e2a10d40a8
 		summarizeBy: none
 		sourceColumn: OpenPrice
 
 	column ClosePrice
 		dataType: double
 		formatString: #,0.00##
+		lineageTag: 396a681c-4a65-454b-9901-5e84024eccdb
 		summarizeBy: none
 		sourceColumn: ClosePrice
 
 	column OpenTime
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 50229148-ca26-464f-a7a1-c19770d11f10
 		summarizeBy: none
 		sourceColumn: OpenTime
 
 	column CloseTime
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 1dc539f4-53f0-4482-a150-10fae0d680c9
 		summarizeBy: none
 		sourceColumn: CloseTime
 
 	column OpenDate
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: e2e34be5-78b1-44a0-aaf7-878fb435ddd9
 		summarizeBy: none
 		sourceColumn: OpenDate
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column CloseDate
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: b74ae3a0-c9b4-4386-810e-ed8951ebe27d
 		summarizeBy: none
 		sourceColumn: CloseDate
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column HoldingDays
 		dataType: int64
 		formatString: #,0
+		lineageTag: d1b74389-25d7-4a3b-9c3c-571a4afd2a48
 		summarizeBy: none
 		sourceColumn: HoldingDays
 
@@ -79,12 +97,14 @@ table ClosedPositions
 	column ProfitLoss
 		dataType: double
 		formatString: #,0.00
+		lineageTag: b32b8bc7-3594-44a1-a012-01c9c26bb7ec
 		summarizeBy: sum
 		sourceColumn: ProfitLoss
 
 	column GrossProfit
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 5e0a27f1-6b2b-4dc6-8226-ddc8b8ddd146
 		summarizeBy: sum
 		sourceColumn: GrossProfit
 
@@ -92,6 +112,7 @@ table ClosedPositions
 	column PurchaseValue
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 93ac710e-531b-4e13-b5fc-fa8c6b536bd3
 		summarizeBy: sum
 		sourceColumn: PurchaseValue
 
@@ -99,35 +120,41 @@ table ClosedPositions
 	column SaleValue
 		dataType: double
 		formatString: #,0.00
+		lineageTag: c62cdece-114e-41d2-ac5c-dd9a699dfe92
 		summarizeBy: sum
 		sourceColumn: SaleValue
 
 	column Commission
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 303c9dd3-1099-45ef-bda8-237d3d7ab0fc
 		summarizeBy: sum
 		sourceColumn: Commission
 
 	column Swap
 		dataType: double
 		formatString: #,0.00
+		lineageTag: 8630331c-1136-4348-96ba-1ee696d28234
 		summarizeBy: sum
 		sourceColumn: Swap
 
 	column Rollover
 		dataType: double
 		formatString: #,0.00
+		lineageTag: ad31ec78-7f08-485b-a726-eb6f3179f57c
 		summarizeBy: sum
 		sourceColumn: Rollover
 
 	/// Win / Loss / Break-even
 	column Result
 		dataType: string
+		lineageTag: 4df1ed20-bec4-4572-8953-c23efcebc6eb
 		summarizeBy: none
 		sourceColumn: Result
 
 	column Comment
 		dataType: string
+		lineageTag: 739ae00e-5b57-417d-bae1-be3b4b803925
 		summarizeBy: none
 		sourceColumn: Comment
 
@@ -169,4 +196,6 @@ table ClosedPositions
 				    AddResult = Table.AddColumn(AddDays, "Result", each if [ProfitLoss] > 0 then "Win" else if [ProfitLoss] < 0 then "Loss" else "Break-even", type text)
 				in
 				    AddResult
+
+	annotation PBI_ResultType = Table
 
