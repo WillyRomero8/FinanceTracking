@@ -58,13 +58,125 @@ expression fxXtbAsOf =
 
 	annotation PBI_ResultType = Function
 
+/// Lists the files inside a zip archive (an .xlsx is a zip). Uses the central directory, so it works when sizes are stored in data descriptors.
+expression fxUnzip =
+		(zip as binary) as table =>
+		    let
+		        Bytes = Binary.Buffer(zip),
+		        Len = Binary.Length(Bytes),
+		        U16 = (o as number) as number => let b = Binary.ToList(Binary.Range(Bytes, o, 2)) in b{0} + b{1} * 256,
+		        U32 = (o as number) as number => let b = Binary.ToList(Binary.Range(Bytes, o, 4)) in b{0} + b{1} * 256 + b{2} * 65536 + b{3} * 16777216,
+		        EocdSignature = 101010256,
+		        Eocd = if U32(Len - 22) = EocdSignature then Len - 22
+		               else List.First(List.Select(List.Numbers(Len - 23, List.Min({Len - 22, 65535}), -1), each U32(_) = EocdSignature)),
+		        Count = U16(Eocd + 10),
+		        CdOffset = U32(Eocd + 16),
+		        Entries = List.Generate(
+		            () => [i = 0, q = CdOffset],
+		            each [i] < Count,
+		            each [i = [i] + 1, q = [q] + 46 + U16([q] + 28) + U16([q] + 30) + U16([q] + 32)],
+		            each [
+		                FileName = Text.FromBinary(Binary.Range(Bytes, [q] + 46, U16([q] + 28)), TextEncoding.Utf8),
+		                Method = U16([q] + 10),
+		                CSize = U32([q] + 20),
+		                LocalOffset = U32([q] + 42)
+		            ]),
+		        AsTable = Table.FromRecords(Entries, {"FileName", "Method", "CSize", "LocalOffset"}),
+		        WithContent = Table.AddColumn(AsTable, "Content", each
+		            let
+		                DataStart = [LocalOffset] + 30 + U16([LocalOffset] + 26) + U16([LocalOffset] + 28),
+		                Raw = Binary.Range(Bytes, DataStart, [CSize])
+		            in
+		                if [Method] = 0 then Raw else Binary.Decompress(Raw, Compression.Deflate), type binary)
+		    in
+		        Table.SelectColumns(WithContent, {"FileName", "Content"})
+
+	annotation PBI_ResultType = Function
+
+/// Reads an .xlsx file into a table (Name, Kind, Data) like Excel.Workbook, but parses the XML itself:
+/// numbers are always read with "." as decimal separator, whatever the regional settings.
+expression fxXlsxSheets =
+		(xlsx as binary) as table =>
+		    let
+		        Files = Table.Buffer(fxUnzip(xlsx)),
+		        GetFile = (path as text) => let r = Table.SelectRows(Files, each [FileName] = path) in if Table.IsEmpty(r) then null else r{0}[Content],
+		        Children = (t as any, name as text) as table =>
+		            if t is table then Table.SelectRows(t, each [Name] = name) else #table({"Name", "Value", "Attributes"}, {}),
+		        Attr = (attrs as any, name as text) =>
+		            let r = if attrs is table then Table.SelectRows(attrs, each [Name] = name) else #table({"Value"}, {})
+		            in if Table.IsEmpty(r) then null else r{0}[Value],
+		        // text of a <si> or <is> element: direct <t> plus <r><t> rich-text runs
+		        StringItemText = (si as any) as text =>
+		            if si is text then si
+		            else if not (si is table) then ""
+		            else
+		                let
+		                    Direct = Children(si, "t")[Value],
+		                    Runs = List.Combine(List.Transform(Children(si, "r")[Value], each Children(_, "t")[Value])),
+		                    Parts = List.Transform(Direct & Runs, each if _ is text then _ else "")
+		                in
+		                    Text.Combine(Parts, ""),
+		        SstBin = GetFile("xl/sharedStrings.xml"),
+		        SharedStrings = if SstBin = null then {}
+		            else List.Buffer(List.Transform(Children(Xml.Document(SstBin){0}[Value], "si")[Value], StringItemText)),
+		        ColIndex = (ref as text) as number =>
+		            List.Accumulate(Text.ToList(Text.Select(Text.Upper(ref), {"A".."Z"})), 0, (s, c) => s * 26 + Character.ToNumber(c) - 64),
+		        CellValue = (c as record) =>
+		            let
+		                t = Attr(c[Attributes], "t"),
+		                Kids = c[Value],
+		                VRows = Children(Kids, "v"),
+		                V = if Table.IsEmpty(VRows) then null else VRows{0}[Value],
+		                VText = if V is text then V else null,
+		                Result =
+		                    if t = "s" then (if VText = null then null else SharedStrings{Number.FromText(VText, "en-US")})
+		                    else if t = "inlineStr" then (let r = Children(Kids, "is") in if Table.IsEmpty(r) then null else StringItemText(r{0}[Value]))
+		                    else if t = "b" then VText = "1"
+		                    else if t = "str" or t = "e" then VText
+		                    else if VText = null then null
+		                    else Number.FromText(VText, "en-US")
+		            in
+		                if Result is text and Result = "" then null else Result,
+		        ParseSheet = (sheetBin as binary) as table =>
+		            let
+		                Root = Xml.Document(sheetBin){0}[Value],
+		                SheetData = Children(Root, "sheetData"),
+		                RowEls = if Table.IsEmpty(SheetData) then {} else Children(SheetData{0}[Value], "row")[Value],
+		                Rows = List.Transform(RowEls, (cells) =>
+		                    let
+		                        CellRecs = Table.ToRecords(Children(cells, "c")),
+		                        Names = List.Transform(CellRecs, (c) => "Column" & Text.From(ColIndex(Attr(c[Attributes], "r")))),
+		                        Values = List.Transform(CellRecs, CellValue)
+		                    in
+		                        Record.FromList(Values, Names)),
+		                MaxCol = List.Max(List.Transform(Rows, (r) => List.Max(List.Transform(Record.FieldNames(r), (n) => Number.From(Text.AfterDelimiter(n, "Column"))), 0)), 0),
+		                Columns = List.Transform({1..MaxCol}, each "Column" & Text.From(_)),
+		                Result = Table.FromRecords(Rows, Columns, MissingField.UseNull)
+		            in
+		                Result,
+		        WbRoot = Xml.Document(GetFile("xl/workbook.xml")){0}[Value],
+		        SheetEls = Children(Children(WbRoot, "sheets"){0}[Value], "sheet"),
+		        RelsRoot = Xml.Document(GetFile("xl/_rels/workbook.xml.rels")){0}[Value],
+		        Rels = Table.FromRecords(List.Transform(Children(RelsRoot, "Relationship")[Attributes], each [Id = Attr(_, "Id"), Target = Attr(_, "Target")]), {"Id", "Target"}),
+		        Sheets = Table.FromRecords(List.Transform(SheetEls[Attributes], each [Name = Attr(_, "name"), RId = Attr(_, "id")]), {"Name", "RId"}),
+		        WithPath = Table.AddColumn(Sheets, "Path", each
+		            let target = Table.SelectRows(Rels, (r) => r[Id] = [RId]){0}[Target]
+		            in if Text.StartsWith(target, "/") then Text.Middle(target, 1) else "xl/" & target, type text),
+		        WithData = Table.AddColumn(WithPath, "Data", each ParseSheet(GetFile([Path])), type table),
+		        WithKind = Table.AddColumn(WithData, "Kind", each "Sheet", type text)
+		    in
+		        Table.SelectColumns(WithKind, {"Name", "Kind", "Data"})
+
+	annotation PBI_ResultType = Function
+
 /// All XTB exports found in SourceFolder, one row per file.
 expression XtbWorkbooks =
 		let
 		    Files = Folder.Files(SourceFolder),
 		    Xlsx = Table.SelectRows(Files, each Text.Lower([Extension]) = ".xlsx" and not Text.StartsWith([Name], "~$")),
 		    // read each file into memory once, so parallel table loads don't keep it open and lock each other out
-		    WithBook = Table.AddColumn(Xlsx, "Book", each Excel.Workbook(Binary.Buffer(File.Contents([Folder Path] & [Name])), null, true)),
+		    // own .xlsx parser instead of Excel.Workbook, which misread the decimals in XTB exports
+		    WithBook = Table.AddColumn(Xlsx, "Book", each fxXlsxSheets(Binary.Buffer(File.Contents([Folder Path] & [Name])))),
 		    Result = Table.SelectColumns(WithBook, {"Name", "Date modified", "Book"})
 		in
 		    Result
