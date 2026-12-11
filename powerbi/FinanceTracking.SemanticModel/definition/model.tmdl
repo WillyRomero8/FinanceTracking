@@ -6,7 +6,7 @@ model Model
 
 	annotation __PBI_TimeIntelligenceEnabled = 0
 
-	annotation PBI_QueryOrder = ["SourceFolder","fxToDateTime","fxXtbSheet","fxXtbAsOf","XtbWorkbooks","ClosedPositions","CashOperations","OpenPositions","Instrument","Calendar","_Measures"]
+	annotation PBI_QueryOrder = ["SourceFolder","fxToDateTime","fxXtbSheetData","fxXtbSheet","fxXtbAsOf","XtbWorkbooks","ClosedPositions","CashOperations","OpenPositions","Instrument","Calendar","_Measures"]
 
 ref table _Measures
 ref table OpenPositions

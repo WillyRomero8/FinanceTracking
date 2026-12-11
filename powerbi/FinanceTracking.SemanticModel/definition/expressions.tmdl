@@ -12,12 +12,26 @@ expression fxToDateTime =
 
 	annotation PBI_ResultType = Function
 
+/// Returns the raw content of a sheet from an Excel.Workbook table, matched by name (does not rely on the Kind column).
+expression fxXtbSheetData =
+		(book as table, sheetName as text) as table =>
+		    let
+		        Matches = Table.SelectRows(book, each
+		            (Record.FieldOrDefault(_, "Name", null) = sheetName or Record.FieldOrDefault(_, "Item", null) = sheetName)
+		            and Record.FieldOrDefault(_, "Kind", "Sheet") = "Sheet"),
+		        Result = if Table.IsEmpty(Matches)
+		            then error Error.Record("Sheet not found", "The workbook has no sheet named '" & sheetName & "'. Sheets found: " & Text.Combine(List.Transform(Table.Column(book, if Table.HasColumns(book, "Name") then "Name" else Table.ColumnNames(book){0}), Text.From), ", "))
+		            else Matches{0}[Data]
+		    in
+		        Result
+
+	annotation PBI_ResultType = Function
+
 /// Returns a sheet of an XTB workbook as a table, starting at the row whose first two cells match the given headers.
 expression fxXtbSheet =
 		(book as table, sheetName as text, firstHeader as text, secondHeader as text) as table =>
 		    let
-		        Sheets = Table.SelectRows(book, each [Kind] = "Sheet" and [Name] = sheetName),
-		        Sheet = Sheets{0}[Data],
+		        Sheet = fxXtbSheetData(book, sheetName),
 		        Indexed = Table.AddIndexColumn(Sheet, "__RowIndex", 0, 1),
 		        HeaderRow = Table.SelectRows(Indexed, each [Column1] = firstHeader and [Column2] = secondHeader){0}[__RowIndex],
 		        Skipped = Table.Skip(Sheet, HeaderRow),
@@ -31,9 +45,8 @@ expression fxXtbSheet =
 expression fxXtbAsOf =
 		(book as table) as nullable datetime =>
 		    let
-		        Sheets = Table.SelectRows(book, each [Kind] = "Sheet" and [Name] = "Open Positions"),
-		        Hit = if Table.IsEmpty(Sheets) then #table({"Column1", "Column2"}, {})
-		              else Table.SelectRows(Sheets{0}[Data], each [Column1] = "Data as of report generated"),
+		        Sheet = try fxXtbSheetData(book, "Open Positions") otherwise #table({"Column1", "Column2"}, {}),
+		        Hit = Table.SelectRows(Sheet, each Record.FieldOrDefault(_, "Column1", null) = "Data as of report generated"),
 		        Result = if Table.IsEmpty(Hit) then null else fxToDateTime(Hit{0}[Column2])
 		    in
 		        Result
