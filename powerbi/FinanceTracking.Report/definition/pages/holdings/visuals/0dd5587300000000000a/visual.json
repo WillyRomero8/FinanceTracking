@@ -1,0 +1,38 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
+    "name":  "0dd5587300000000000a",
+    "position":  {
+                     "x":  10,
+                     "y":  10,
+                     "z":  10000,
+                     "height":  80,
+                     "width":  300,
+                     "tabOrder":  10000
+                 },
+    "visual":  {
+                   "visualType":  "slicer",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "OpenPositions"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "Category"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "OpenPositions.Category",
+                                                                                           "nativeQueryRef":  "Category"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                }
+                             },
+                   "drillFilterOtherVisuals":  true
+               }
+}

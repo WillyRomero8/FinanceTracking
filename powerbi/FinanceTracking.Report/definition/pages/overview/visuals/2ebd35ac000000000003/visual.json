@@ -1,0 +1,38 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
+    "name":  "2ebd35ac000000000003",
+    "position":  {
+                     "x":  430,
+                     "y":  10,
+                     "z":  3000,
+                     "height":  110,
+                     "width":  200,
+                     "tabOrder":  3000
+                 },
+    "visual":  {
+                   "visualType":  "card",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "_Measures"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Unrealized P/L %"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "_Measures.Unrealized P/L %",
+                                                                                           "nativeQueryRef":  "Unrealized P/L %"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                }
+                             },
+                   "drillFilterOtherVisuals":  true
+               }
+}

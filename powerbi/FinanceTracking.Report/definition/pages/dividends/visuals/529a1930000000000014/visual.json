@@ -1,0 +1,38 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
+    "name":  "529a1930000000000014",
+    "position":  {
+                     "x":  850,
+                     "y":  10,
+                     "z":  20000,
+                     "height":  110,
+                     "width":  200,
+                     "tabOrder":  20000
+                 },
+    "visual":  {
+                   "visualType":  "card",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "_Measures"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Yield on Cost (LTM)"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "_Measures.Yield on Cost (LTM)",
+                                                                                           "nativeQueryRef":  "Yield on Cost (LTM)"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                }
+                             },
+                   "drillFilterOtherVisuals":  true
+               }
+}

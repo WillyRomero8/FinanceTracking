@@ -1,0 +1,148 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
+    "name":  "25decddb000000000018",
+    "position":  {
+                     "x":  10,
+                     "y":  430,
+                     "z":  24000,
+                     "height":  280,
+                     "width":  830,
+                     "tabOrder":  24000
+                 },
+    "visual":  {
+                   "visualType":  "tableEx",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "Instrument"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "LogoUrl"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "Instrument.LogoUrl",
+                                                                                           "nativeQueryRef":  "LogoUrl"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "Instrument"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "DisplayName"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "Instrument.DisplayName",
+                                                                                           "nativeQueryRef":  "DisplayName"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "_Measures"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Dividends Gross"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "_Measures.Dividends Gross",
+                                                                                           "nativeQueryRef":  "Dividends Gross"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "_Measures"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Dividend Tax"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "_Measures.Dividend Tax",
+                                                                                           "nativeQueryRef":  "Dividend Tax"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "_Measures"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Dividends Net"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "_Measures.Dividends Net",
+                                                                                           "nativeQueryRef":  "Dividends Net"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "_Measures"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Dividend Payments"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "_Measures.Dividend Payments",
+                                                                                           "nativeQueryRef":  "Dividend Payments"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                },
+                                 "sortDefinition":  {
+                                                        "sort":  [
+                                                                     {
+                                                                         "field":  {
+                                                                                       "Measure":  {
+                                                                                                       "Expression":  {
+                                                                                                                          "SourceRef":  {
+                                                                                                                                            "Entity":  "_Measures"
+                                                                                                                                        }
+                                                                                                                      },
+                                                                                                       "Property":  "Dividends Net"
+                                                                                                   }
+                                                                                   },
+                                                                         "direction":  "Descending"
+                                                                     }
+                                                                 ],
+                                                        "isDefaultSort":  true
+                                                    }
+                             },
+                   "drillFilterOtherVisuals":  true,
+                   "visualContainerObjects":  {
+                                                  "title":  [
+                                                                {
+                                                                    "properties":  {
+                                                                                       "show":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "true"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "text":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "\u0027Dividends by instrument\u0027"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                }
+                                                                                   }
+                                                                }
+                                                            ]
+                                              }
+               }
+}

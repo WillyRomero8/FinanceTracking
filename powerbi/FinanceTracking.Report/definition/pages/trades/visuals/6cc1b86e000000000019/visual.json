@@ -1,0 +1,38 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
+    "name":  "6cc1b86e000000000019",
+    "position":  {
+                     "x":  10,
+                     "y":  10,
+                     "z":  25000,
+                     "height":  110,
+                     "width":  200,
+                     "tabOrder":  25000
+                 },
+    "visual":  {
+                   "visualType":  "card",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "_Measures"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Realized P/L"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "_Measures.Realized P/L",
+                                                                                           "nativeQueryRef":  "Realized P/L"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                }
+                             },
+                   "drillFilterOtherVisuals":  true
+               }
+}

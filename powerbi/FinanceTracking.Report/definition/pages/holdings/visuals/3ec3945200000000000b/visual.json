@@ -1,0 +1,38 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
+    "name":  "3ec3945200000000000b",
+    "position":  {
+                     "x":  320,
+                     "y":  10,
+                     "z":  11000,
+                     "height":  80,
+                     "width":  300,
+                     "tabOrder":  11000
+                 },
+    "visual":  {
+                   "visualType":  "slicer",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "Instrument"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "Sector"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "Instrument.Sector",
+                                                                                           "nativeQueryRef":  "Sector"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                }
+                             },
+                   "drillFilterOtherVisuals":  true
+               }
+}

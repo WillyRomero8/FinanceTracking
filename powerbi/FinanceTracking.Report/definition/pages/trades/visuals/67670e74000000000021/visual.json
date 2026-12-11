@@ -1,0 +1,186 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
+    "name":  "67670e74000000000021",
+    "position":  {
+                     "x":  10,
+                     "y":  430,
+                     "z":  33000,
+                     "height":  280,
+                     "width":  1260,
+                     "tabOrder":  33000
+                 },
+    "visual":  {
+                   "visualType":  "tableEx",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "ClosedPositions"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "CloseDate"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "ClosedPositions.CloseDate",
+                                                                                           "nativeQueryRef":  "CloseDate"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "Instrument"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "LogoUrl"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "Instrument.LogoUrl",
+                                                                                           "nativeQueryRef":  "LogoUrl"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "Instrument"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "DisplayName"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "Instrument.DisplayName",
+                                                                                           "nativeQueryRef":  "DisplayName"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "ClosedPositions"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "PositionID"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "ClosedPositions.PositionID",
+                                                                                           "nativeQueryRef":  "PositionID"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "ClosedPositions"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "Volume"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "ClosedPositions.Volume",
+                                                                                           "nativeQueryRef":  "Volume"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "ClosedPositions"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "OpenPrice"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "ClosedPositions.OpenPrice",
+                                                                                           "nativeQueryRef":  "OpenPrice"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "ClosedPositions"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "ClosePrice"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "ClosedPositions.ClosePrice",
+                                                                                           "nativeQueryRef":  "ClosePrice"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "ClosedPositions"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "HoldingDays"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "ClosedPositions.HoldingDays",
+                                                                                           "nativeQueryRef":  "HoldingDays"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "ClosedPositions"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "Result"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "ClosedPositions.Result",
+                                                                                           "nativeQueryRef":  "Result"
+                                                                                       },
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "_Measures"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Realized P/L"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "_Measures.Realized P/L",
+                                                                                           "nativeQueryRef":  "Realized P/L"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                }
+                             },
+                   "drillFilterOtherVisuals":  true,
+                   "visualContainerObjects":  {
+                                                  "title":  [
+                                                                {
+                                                                    "properties":  {
+                                                                                       "show":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "true"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "text":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "\u0027Closed trades\u0027"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                }
+                                                                                   }
+                                                                }
+                                                            ]
+                                              }
+               }
+}

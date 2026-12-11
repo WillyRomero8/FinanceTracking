@@ -1,0 +1,38 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
+    "name":  "163bcb6b000000000013",
+    "position":  {
+                     "x":  640,
+                     "y":  10,
+                     "z":  19000,
+                     "height":  110,
+                     "width":  200,
+                     "tabOrder":  19000
+                 },
+    "visual":  {
+                   "visualType":  "card",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "_Measures"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Dividends Net LTM"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "_Measures.Dividends Net LTM",
+                                                                                           "nativeQueryRef":  "Dividends Net LTM"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                }
+                             },
+                   "drillFilterOtherVisuals":  true
+               }
+}
