@@ -29,6 +29,11 @@ table _Measures
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: 1. Portfolio
 
+	/// Logo of the selected instrument, for card visuals.
+	measure 'Selected Logo' = SELECTEDVALUE ( Instrument[LogoUrl] )
+		dataCategory: ImageUrl
+		displayFolder: 1. Portfolio
+
 	measure 'Holdings' = DISTINCTCOUNT ( OpenPositions[Ticker] )
 		formatString: #,0
 		displayFolder: 1. Portfolio

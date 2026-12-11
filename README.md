@@ -77,4 +77,13 @@ Star schema. All amounts are in EUR, the account currency.
 - XTB's export only covers the period you choose (the current file covers 2025-12-31 to 2026-12-11). Realized P/L, dividends and cash flows before that period are missing. Open positions are complete because they are a snapshot. For full history, export from the account start date or add older exports to `src/`.
 - No cash balance: the export has no opening balance, so only the net cash movement for the period is available.
 - `Cost Basis` for CFDs is the notional value at open, not the margin you posted.
-- `Instrument[Currency]` and `[Country]` are inferred from the ticker suffix (`.US`, `.NL`, ...). There is no sector data. A manual mapping table (ticker → sector, asset class) is the natural next step.
+- `Instrument[Currency]` and `[Country]` are inferred from the ticker suffix (`.US`, `.NL`, ...).
+
+## Logos, sectors and asset classes
+
+[src/instrument_info.csv](src/instrument_info.csv) has one row per ticker: `Ticker,Sector,AssetClass,LogoUrl`. When you buy a new stock, add a row and refresh.
+
+- If a ticker is missing from the CSV, its logo comes from `https://financialmodelingprep.com/image-stock/<SYMBOL>.png` and its sector is "Unclassified".
+- If a logo is wrong or missing, put any public image URL in `LogoUrl`. Non-US listings often need the US ticker: `ADYEN.NL` uses `ADYEY`, and XTB's `GOOGC.US` uses `GOOG`.
+- `Instrument[LogoUrl]` is tagged as an Image URL. Add it to a table, matrix or button slicer to show the logo. Use the `Selected Logo` measure in a card. In a table, set the image size under *Format → Image size*.
+- Logos are loaded from that website when the report is viewed, so they need an internet connection.

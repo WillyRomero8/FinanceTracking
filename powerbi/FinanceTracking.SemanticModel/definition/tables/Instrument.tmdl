@@ -47,6 +47,25 @@ table Instrument
 		summarizeBy: none
 		sourceColumn: Status
 
+	/// From src\instrument_info.csv, "Unclassified" if missing.
+	column Sector
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Sector
+
+	/// Stock / ETF, from src\instrument_info.csv.
+	column AssetClass
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AssetClass
+
+	/// Company logo. From src\instrument_info.csv, or by ticker symbol if missing.
+	column LogoUrl
+		dataType: string
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: LogoUrl
+
 	partition Instrument = m
 		mode: import
 		source =
@@ -68,7 +87,20 @@ table Instrument
 				    AddCountry = Table.AddColumn(AddMarket, "Country", each Record.FieldOrDefault(Countries, [Market], "Other"), type text),
 				    AddCurrency = Table.AddColumn(AddCountry, "Currency", each Record.FieldOrDefault(Currencies, [Market], "EUR"), type text),
 				    Held = List.Buffer(OpenPositions[Ticker]),
-				    AddStatus = Table.AddColumn(AddCurrency, "Status", each if List.Contains(Held, [Ticker]) then "Held" else "Closed", type text)
+				    AddStatus = Table.AddColumn(AddCurrency, "Status", each if List.Contains(Held, [Ticker]) then "Held" else "Closed", type text),
+				    // optional manual data: src\instrument_info.csv (Ticker, Sector, AssetClass, LogoUrl)
+				    InfoRaw = try Table.PromoteHeaders(Csv.Document(File.Contents(SourceFolder & "\instrument_info.csv"),
+				                  [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true])
+				              otherwise #table({"Ticker", "Sector", "AssetClass", "LogoUrl"}, {}),
+				    Info = Table.SelectColumns(InfoRaw, {"Ticker", "Sector", "AssetClass", "LogoUrl"}, MissingField.UseNull),
+				    Joined = Table.NestedJoin(AddStatus, {"Ticker"}, Info, {"Ticker"}, "Info", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Joined, "Info", {"Sector", "AssetClass", "LogoUrl"}, {"InfoSector", "InfoAssetClass", "InfoLogoUrl"}),
+				    Blank = (v) => v = null or Text.Trim(Text.From(v)) = "",
+				    AddSector = Table.AddColumn(Expanded, "Sector", each if Blank([InfoSector]) then "Unclassified" else [InfoSector], type text),
+				    AddAssetClass = Table.AddColumn(AddSector, "AssetClass", each if Blank([InfoAssetClass]) then "Stock" else [InfoAssetClass], type text),
+				    // fallback: public logo by ticker symbol
+				    AddLogo = Table.AddColumn(AddAssetClass, "LogoUrl", each if Blank([InfoLogoUrl]) then "https://financialmodelingprep.com/image-stock/" & [Symbol] & ".png" else [InfoLogoUrl], type text),
+				    Result = Table.RemoveColumns(AddLogo, {"InfoSector", "InfoAssetClass", "InfoLogoUrl"})
 				in
-				    AddStatus
+				    Result
 
