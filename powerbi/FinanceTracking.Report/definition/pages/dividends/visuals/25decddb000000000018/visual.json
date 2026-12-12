@@ -27,7 +27,8 @@
                                                                                                                     }
                                                                                                      },
                                                                                            "queryRef":  "Instrument.LogoUrl",
-                                                                                           "nativeQueryRef":  "LogoUrl"
+                                                                                           "nativeQueryRef":  "LogoUrl",
+                                                                                           "displayName":  " "
                                                                                        },
                                                                                        {
                                                                                            "field":  {
@@ -41,7 +42,8 @@
                                                                                                                     }
                                                                                                      },
                                                                                            "queryRef":  "Instrument.DisplayName",
-                                                                                           "nativeQueryRef":  "DisplayName"
+                                                                                           "nativeQueryRef":  "DisplayName",
+                                                                                           "displayName":  "Instrument"
                                                                                        },
                                                                                        {
                                                                                            "field":  {
