@@ -91,7 +91,9 @@ Star schema. All amounts are in EUR, the account currency.
 
 ## Logos, sectors and asset classes
 
-[src/instrument_info.csv](src/instrument_info.csv) has one row per ticker: `Ticker,Sector,AssetClass,LogoUrl`. When you buy a new stock, add a row and refresh.
+[src/instrument_info.csv](src/instrument_info.csv) has one row per ticker: `Ticker,Sector,AssetClass,LogoUrl,LogoBackground`. When you buy a new stock, add a row and refresh.
+
+`LogoBackground` is the colour of the logo cell in tables. White logos (Visa, Amazon, UnitedHealth, Invesco QQQ) use dark `#1F2937`; all others use `#FFFFFF`. Leave it empty for white.
 
 - If a ticker is missing from the CSV, its logo comes from `https://financialmodelingprep.com/image-stock/<SYMBOL>.png` and its sector is "Unclassified".
 - If a logo is wrong or missing, put any public image URL in `LogoUrl`. Non-US listings often need the US ticker: `ADYEN.NL` uses `ADYEY`, and XTB's `GOOGC.US` uses `GOOG`.

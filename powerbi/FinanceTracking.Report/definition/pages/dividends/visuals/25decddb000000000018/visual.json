@@ -143,6 +143,40 @@
                                                                                    }
                                                                 }
                                                             ]
-                                              }
+                                              },
+                   "objects":  {
+                                   "values":  [
+                                                  {
+                                                      "properties":  {
+                                                                         "backColor":  {
+                                                                                           "solid":  {
+                                                                                                         "color":  {
+                                                                                                                       "expr":  {
+                                                                                                                                    "Measure":  {
+                                                                                                                                                    "Expression":  {
+                                                                                                                                                                       "SourceRef":  {
+                                                                                                                                                                                         "Entity":  "_Measures"
+                                                                                                                                                                                     }
+                                                                                                                                                                   },
+                                                                                                                                                    "Property":  "Logo Background"
+                                                                                                                                                }
+                                                                                                                                }
+                                                                                                                   }
+                                                                                                     }
+                                                                                       }
+                                                                     },
+                                                      "selector":  {
+                                                                       "data":  [
+                                                                                    {
+                                                                                        "dataViewWildcard":  {
+                                                                                                                 "matchingOption":  1
+                                                                                                             }
+                                                                                    }
+                                                                                ],
+                                                                       "metadata":  "Instrument.LogoUrl"
+                                                                   }
+                                                  }
+                                              ]
+                               }
                }
 }

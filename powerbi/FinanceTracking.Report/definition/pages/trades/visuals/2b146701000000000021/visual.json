@@ -209,6 +209,60 @@
                                                                                    }
                                                                 }
                                                             ]
-                                              }
+                                              },
+                   "objects":  {
+                                   "values":  [
+                                                  {
+                                                      "properties":  {
+                                                                         "backColor":  {
+                                                                                           "solid":  {
+                                                                                                         "color":  {
+                                                                                                                       "expr":  {
+                                                                                                                                    "Measure":  {
+                                                                                                                                                    "Expression":  {
+                                                                                                                                                                       "SourceRef":  {
+                                                                                                                                                                                         "Entity":  "_Measures"
+                                                                                                                                                                                     }
+                                                                                                                                                                   },
+                                                                                                                                                    "Property":  "Logo Background"
+                                                                                                                                                }
+                                                                                                                                }
+                                                                                                                   }
+                                                                                                     }
+                                                                                       }
+                                                                     },
+                                                      "selector":  {
+                                                                       "data":  [
+                                                                                    {
+                                                                                        "dataViewWildcard":  {
+                                                                                                                 "matchingOption":  1
+                                                                                                             }
+                                                                                    }
+                                                                                ],
+                                                                       "metadata":  "Instrument.LogoUrl"
+                                                                   }
+                                                  }
+                                              ],
+                                   "grid":  [
+                                                {
+                                                    "properties":  {
+                                                                       "imageHeight":  {
+                                                                                           "expr":  {
+                                                                                                        "Literal":  {
+                                                                                                                        "Value":  "20D"
+                                                                                                                    }
+                                                                                                    }
+                                                                                       },
+                                                                       "imageWidth":  {
+                                                                                          "expr":  {
+                                                                                                       "Literal":  {
+                                                                                                                       "Value":  "20D"
+                                                                                                                   }
+                                                                                                   }
+                                                                                      }
+                                                                   }
+                                                }
+                                            ]
+                               }
                }
 }

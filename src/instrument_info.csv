@@ -1,27 +1,27 @@
-Ticker,Sector,AssetClass,LogoUrl
-AAPL.US,Information Technology,Stock,https://financialmodelingprep.com/image-stock/AAPL.png
-ADYEN.NL,Financials,Stock,https://financialmodelingprep.com/image-stock/ADYEY.png
-AMZN.US,Consumer Discretionary,Stock,https://financialmodelingprep.com/image-stock/AMZN.png
-ASML.NL,Information Technology,Stock,https://financialmodelingprep.com/image-stock/ASML.png
-BKNG.US,Consumer Discretionary,Stock,https://financialmodelingprep.com/image-stock/BKNG.png
-CRM.US,Information Technology,Stock,https://financialmodelingprep.com/image-stock/CRM.png
-CSIQ.US,Information Technology,Stock,https://financialmodelingprep.com/image-stock/CSIQ.png
-DUOL.US,Consumer Discretionary,Stock,https://financialmodelingprep.com/image-stock/DUOL.png
-GE.US,Industrials,Stock,https://financialmodelingprep.com/image-stock/GE.png
-GOOGC.US,Communication Services,Stock,https://financialmodelingprep.com/image-stock/GOOG.png
-GOOGL.US,Communication Services,Stock,https://financialmodelingprep.com/image-stock/GOOGL.png
-INTU.US,Information Technology,Stock,https://financialmodelingprep.com/image-stock/INTU.png
-JEPI.US,Diversified (ETF),ETF,https://financialmodelingprep.com/image-stock/JEPI.png
-JNJ.US,Health Care,Stock,https://financialmodelingprep.com/image-stock/JNJ.png
-MBGL.US,Industrials,Stock,https://financialmodelingprep.com/image-stock/MBGL.png
-META.US,Communication Services,Stock,https://financialmodelingprep.com/image-stock/META.png
-MSFT.US,Information Technology,Stock,https://financialmodelingprep.com/image-stock/MSFT.png
-NFLX.US,Communication Services,Stock,https://financialmodelingprep.com/image-stock/NFLX.png
-NVDA.US,Information Technology,Stock,https://financialmodelingprep.com/image-stock/NVDA.png
-PFE.US,Health Care,Stock,https://financialmodelingprep.com/image-stock/PFE.png
-QCOM.US,Information Technology,Stock,https://financialmodelingprep.com/image-stock/QCOM.png
-QQQ.US,Diversified (ETF),ETF,https://financialmodelingprep.com/image-stock/QQQ.png
-SCHD.US,Diversified (ETF),ETF,https://financialmodelingprep.com/image-stock/SCHD.png
-SPGI.US,Financials,Stock,https://financialmodelingprep.com/image-stock/SPGI.png
-UNH.US,Health Care,Stock,https://financialmodelingprep.com/image-stock/UNH.png
-V.US,Financials,Stock,https://financialmodelingprep.com/image-stock/V.png
+Ticker,Sector,AssetClass,LogoUrl,LogoBackground
+AAPL.US,Information Technology,Stock,https://financialmodelingprep.com/image-stock/AAPL.png,#FFFFFF
+ADYEN.NL,Financials,Stock,https://financialmodelingprep.com/image-stock/ADYEY.png,#FFFFFF
+AMZN.US,Consumer Discretionary,Stock,https://financialmodelingprep.com/image-stock/AMZN.png,#1F2937
+ASML.NL,Information Technology,Stock,https://financialmodelingprep.com/image-stock/ASML.png,#FFFFFF
+BKNG.US,Consumer Discretionary,Stock,https://financialmodelingprep.com/image-stock/BKNG.png,#FFFFFF
+CRM.US,Information Technology,Stock,https://financialmodelingprep.com/image-stock/CRM.png,#FFFFFF
+CSIQ.US,Information Technology,Stock,https://financialmodelingprep.com/image-stock/CSIQ.png,#FFFFFF
+DUOL.US,Consumer Discretionary,Stock,https://financialmodelingprep.com/image-stock/DUOL.png,#FFFFFF
+GE.US,Industrials,Stock,https://financialmodelingprep.com/image-stock/GE.png,#FFFFFF
+GOOGC.US,Communication Services,Stock,https://financialmodelingprep.com/image-stock/GOOG.png,#FFFFFF
+GOOGL.US,Communication Services,Stock,https://financialmodelingprep.com/image-stock/GOOGL.png,#FFFFFF
+INTU.US,Information Technology,Stock,https://financialmodelingprep.com/image-stock/INTU.png,#FFFFFF
+JEPI.US,Diversified (ETF),ETF,https://financialmodelingprep.com/image-stock/JEPI.png,#FFFFFF
+JNJ.US,Health Care,Stock,https://financialmodelingprep.com/image-stock/JNJ.png,#FFFFFF
+MBGL.US,Industrials,Stock,https://financialmodelingprep.com/image-stock/MBGL.png,#FFFFFF
+META.US,Communication Services,Stock,https://financialmodelingprep.com/image-stock/META.png,#FFFFFF
+MSFT.US,Information Technology,Stock,https://financialmodelingprep.com/image-stock/MSFT.png,#FFFFFF
+NFLX.US,Communication Services,Stock,https://financialmodelingprep.com/image-stock/NFLX.png,#FFFFFF
+NVDA.US,Information Technology,Stock,https://financialmodelingprep.com/image-stock/NVDA.png,#FFFFFF
+PFE.US,Health Care,Stock,https://financialmodelingprep.com/image-stock/PFE.png,#FFFFFF
+QCOM.US,Information Technology,Stock,https://financialmodelingprep.com/image-stock/QCOM.png,#FFFFFF
+QQQ.US,Diversified (ETF),ETF,https://financialmodelingprep.com/image-stock/QQQ.png,#1F2937
+SCHD.US,Diversified (ETF),ETF,https://financialmodelingprep.com/image-stock/SCHD.png,#FFFFFF
+SPGI.US,Financials,Stock,https://financialmodelingprep.com/image-stock/SPGI.png,#FFFFFF
+UNH.US,Health Care,Stock,https://financialmodelingprep.com/image-stock/UNH.png,#1F2937
+V.US,Financials,Stock,https://financialmodelingprep.com/image-stock/V.png,#1F2937

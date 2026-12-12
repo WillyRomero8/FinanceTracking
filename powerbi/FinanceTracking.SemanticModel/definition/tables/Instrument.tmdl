@@ -78,6 +78,12 @@ table Instrument
 		summarizeBy: none
 		sourceColumn: LogoUrl
 
+	/// Background colour behind the logo in tables (dark for white logos). From src\instrument_info.csv, white if missing.
+	column LogoBackground
+		dataType: string
+		summarizeBy: none
+		sourceColumn: LogoBackground
+
 	partition Instrument = m
 		mode: import
 		source =
@@ -104,15 +110,16 @@ table Instrument
 				    InfoRaw = try Table.PromoteHeaders(Csv.Document(File.Contents(SourceFolder & "\instrument_info.csv"),
 				                  [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true])
 				              otherwise #table({"Ticker", "Sector", "AssetClass", "LogoUrl"}, {}),
-				    Info = Table.SelectColumns(InfoRaw, {"Ticker", "Sector", "AssetClass", "LogoUrl"}, MissingField.UseNull),
+				    Info = Table.SelectColumns(InfoRaw, {"Ticker", "Sector", "AssetClass", "LogoUrl", "LogoBackground"}, MissingField.UseNull),
 				    Joined = Table.NestedJoin(AddStatus, {"Ticker"}, Info, {"Ticker"}, "Info", JoinKind.LeftOuter),
-				    Expanded = Table.ExpandTableColumn(Joined, "Info", {"Sector", "AssetClass", "LogoUrl"}, {"InfoSector", "InfoAssetClass", "InfoLogoUrl"}),
+				    Expanded = Table.ExpandTableColumn(Joined, "Info", {"Sector", "AssetClass", "LogoUrl", "LogoBackground"}, {"InfoSector", "InfoAssetClass", "InfoLogoUrl", "InfoLogoBackground"}),
 				    Blank = (v) => v = null or Text.Trim(Text.From(v)) = "",
 				    AddSector = Table.AddColumn(Expanded, "Sector", each if Blank([InfoSector]) then "Unclassified" else [InfoSector], type text),
 				    AddAssetClass = Table.AddColumn(AddSector, "AssetClass", each if Blank([InfoAssetClass]) then "Stock" else [InfoAssetClass], type text),
 				    // fallback: public logo by ticker symbol
 				    AddLogo = Table.AddColumn(AddAssetClass, "LogoUrl", each if Blank([InfoLogoUrl]) then "https://financialmodelingprep.com/image-stock/" & [Symbol] & ".png" else [InfoLogoUrl], type text),
-				    Result = Table.RemoveColumns(AddLogo, {"InfoSector", "InfoAssetClass", "InfoLogoUrl"})
+				    AddLogoBg = Table.AddColumn(AddLogo, "LogoBackground", each if Blank([InfoLogoBackground]) then "#FFFFFF" else Text.Trim([InfoLogoBackground]), type text),
+				    Result = Table.RemoveColumns(AddLogoBg, {"InfoSector", "InfoAssetClass", "InfoLogoUrl", "InfoLogoBackground"})
 				in
 				    Result
 

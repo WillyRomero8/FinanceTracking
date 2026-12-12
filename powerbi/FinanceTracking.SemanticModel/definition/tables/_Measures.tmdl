@@ -320,6 +320,10 @@ table _Measures
 		formatString: #,0
 		displayFolder: 6. Buys vs S&P 500
 
+	/// Background colour for the logo cell in tables (used by conditional formatting).
+	measure 'Logo Background' = SELECTEDVALUE ( Instrument[LogoBackground], "#FFFFFF" )
+		displayFolder: 1. Portfolio
+
 	measure 'Benchmark Last Date' = MAX ( Benchmark[Date] )
 		formatString: yyyy-mm-dd
 		displayFolder: 6. Buys vs S&P 500
