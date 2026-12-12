@@ -10,7 +10,7 @@
                      "tabOrder":  32000
                  },
     "visual":  {
-                   "visualType":  "clusteredBarChart",
+                   "visualType":  "lineClusteredColumnComboChart",
                    "query":  {
                                  "queryState":  {
                                                     "Category":  {
@@ -41,14 +41,32 @@
                                                                                                                                                          "Entity":  "_Measures"
                                                                                                                                                      }
                                                                                                                                    },
-                                                                                                                    "Property":  "Profit vs S\u0026P 500"
+                                                                                                                    "Property":  "Invested (Buys)"
                                                                                                                 }
                                                                                                 },
-                                                                                      "queryRef":  "_Measures.Profit vs S\u0026P 500",
-                                                                                      "nativeQueryRef":  "Profit vs S\u0026P 500"
+                                                                                      "queryRef":  "_Measures.Invested (Buys)",
+                                                                                      "nativeQueryRef":  "Invested (Buys)"
                                                                                   }
                                                                               ]
-                                                          }
+                                                          },
+                                                    "Y2":  {
+                                                               "projections":  [
+                                                                                   {
+                                                                                       "field":  {
+                                                                                                     "Measure":  {
+                                                                                                                     "Expression":  {
+                                                                                                                                        "SourceRef":  {
+                                                                                                                                                          "Entity":  "_Measures"
+                                                                                                                                                      }
+                                                                                                                                    },
+                                                                                                                     "Property":  "Weight of Buys %"
+                                                                                                                 }
+                                                                                                 },
+                                                                                       "queryRef":  "_Measures.Weight of Buys %",
+                                                                                       "nativeQueryRef":  "Weight of Buys %"
+                                                                                   }
+                                                                               ]
+                                                           }
                                                 },
                                  "sortDefinition":  {
                                                         "sort":  [
@@ -60,7 +78,7 @@
                                                                                                                                             "Entity":  "_Measures"
                                                                                                                                         }
                                                                                                                       },
-                                                                                                       "Property":  "Profit vs S\u0026P 500"
+                                                                                                       "Property":  "Invested (Buys)"
                                                                                                    }
                                                                                    },
                                                                          "direction":  "Descending"
@@ -69,7 +87,21 @@
                                                         "isDefaultSort":  true
                                                     }
                              },
-                   "drillFilterOtherVisuals":  true,
+                   "objects":  {
+                                   "labels":  [
+                                                  {
+                                                      "properties":  {
+                                                                         "show":  {
+                                                                                      "expr":  {
+                                                                                                   "Literal":  {
+                                                                                                                   "Value":  "true"
+                                                                                                               }
+                                                                                               }
+                                                                                  }
+                                                                     }
+                                                  }
+                                              ]
+                               },
                    "visualContainerObjects":  {
                                                   "title":  [
                                                                 {
@@ -84,13 +116,14 @@
                                                                                        "text":  {
                                                                                                     "expr":  {
                                                                                                                  "Literal":  {
-                                                                                                                                 "Value":  "\u0027Profit vs S\u0026P 500 by instrument\u0027"
+                                                                                                                                 "Value":  "\u0027Invested by stock and weight of total\u0027"
                                                                                                                              }
                                                                                                              }
                                                                                                 }
                                                                                    }
                                                                 }
                                                             ]
-                                              }
+                                              },
+                   "drillFilterOtherVisuals":  true
                }
 }

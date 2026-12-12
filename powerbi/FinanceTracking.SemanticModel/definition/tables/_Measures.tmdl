@@ -316,6 +316,11 @@ table _Measures
 		formatString: +0.00%;-0.00%;0.00%
 		displayFolder: 6. Buys vs S&P 500
 
+	/// Share of the amount invested in the selected buys (respects the year slicer and other filters).
+	measure 'Weight of Buys %' = DIVIDE ( [Invested (Buys)], CALCULATE ( [Invested (Buys)], ALLSELECTED ( Instrument ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6. Buys vs S&P 500
+
 	measure 'Number of Buys' = DISTINCTCOUNT ( BuyLots[PositionID] )
 		formatString: #,0
 		displayFolder: 6. Buys vs S&P 500
