@@ -1,0 +1,38 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.8.0/schema.json",
+    "name":  "1207206a000000000063",
+    "position":  {
+                     "x":  1105,
+                     "y":  10,
+                     "z":  99000,
+                     "height":  110,
+                     "width":  160,
+                     "tabOrder":  99000
+                 },
+    "visual":  {
+                   "visualType":  "card",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "_Measures"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "S\u0026P 500 YTD %"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "_Measures.S\u0026P 500 YTD %",
+                                                                                           "nativeQueryRef":  "S\u0026P 500 YTD %"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                }
+                             },
+                   "drillFilterOtherVisuals":  true
+               }
+}

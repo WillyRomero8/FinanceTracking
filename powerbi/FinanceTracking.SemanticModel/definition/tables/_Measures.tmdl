@@ -321,6 +321,22 @@ table _Measures
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: 6. Buys vs S&P 500
 
+	/// Benchmark return from the last close of the previous year to the latest close (year to date). Not affected by slicers.
+	measure 'S&P 500 YTD %' =
+			VAR LastDay = CALCULATE ( MAX ( Benchmark[Date] ), REMOVEFILTERS ( Benchmark ) )
+			VAR YearStart = DATE ( YEAR ( LastDay ), 1, 1 )
+			VAR LastClose = CALCULATE ( MAX ( Benchmark[Close] ), REMOVEFILTERS ( Benchmark ), Benchmark[Date] = LastDay )
+			VAR PrevDay = CALCULATE ( MAX ( Benchmark[Date] ), REMOVEFILTERS ( Benchmark ), Benchmark[Date] < YearStart )
+			VAR PrevClose = CALCULATE ( MAX ( Benchmark[Close] ), REMOVEFILTERS ( Benchmark ), Benchmark[Date] = PrevDay )
+			RETURN
+			    DIVIDE ( LastClose, PrevClose ) - 1
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 6. Buys vs S&P 500
+
+	/// Green when the buys in context made money (price + dividends), red when they lost. Used to colour charts.
+	measure 'Buys Result Color' = IF ( [Profit (Buys)] >= 0, "#1AAB40", "#D64550" )
+		displayFolder: 6. Buys vs S&P 500
+
 	measure 'Number of Buys' = DISTINCTCOUNT ( BuyLots[PositionID] )
 		formatString: #,0
 		displayFolder: 6. Buys vs S&P 500

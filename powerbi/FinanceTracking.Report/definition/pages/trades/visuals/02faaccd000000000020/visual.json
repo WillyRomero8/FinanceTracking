@@ -23,11 +23,11 @@
                                                                                                                                                                "Entity":  "Instrument"
                                                                                                                                                            }
                                                                                                                                          },
-                                                                                                                          "Property":  "DisplayName"
+                                                                                                                          "Property":  "InstrumentName"
                                                                                                                       }
                                                                                                        },
-                                                                                             "queryRef":  "Instrument.DisplayName",
-                                                                                             "nativeQueryRef":  "DisplayName"
+                                                                                             "queryRef":  "Instrument.InstrumentName",
+                                                                                             "nativeQueryRef":  "InstrumentName"
                                                                                          }
                                                                                      ]
                                                                  },
@@ -100,7 +100,52 @@
                                                                                   }
                                                                      }
                                                   }
-                                              ]
+                                              ],
+                                   "categoryAxis":  [
+                                                        {
+                                                            "properties":  {
+                                                                               "showAxisTitle":  {
+                                                                                                     "expr":  {
+                                                                                                                  "Literal":  {
+                                                                                                                                  "Value":  "false"
+                                                                                                                              }
+                                                                                                              }
+                                                                                                 }
+                                                                           }
+                                                        }
+                                                    ],
+                                   "dataPoint":  [
+                                                     {
+                                                         "properties":  {
+                                                                            "fill":  {
+                                                                                         "solid":  {
+                                                                                                       "color":  {
+                                                                                                                     "expr":  {
+                                                                                                                                  "Measure":  {
+                                                                                                                                                  "Expression":  {
+                                                                                                                                                                     "SourceRef":  {
+                                                                                                                                                                                       "Entity":  "_Measures"
+                                                                                                                                                                                   }
+                                                                                                                                                                 },
+                                                                                                                                                  "Property":  "Buys Result Color"
+                                                                                                                                              }
+                                                                                                                              }
+                                                                                                                 }
+                                                                                                   }
+                                                                                     }
+                                                                        },
+                                                         "selector":  {
+                                                                          "data":  [
+                                                                                       {
+                                                                                           "dataViewWildcard":  {
+                                                                                                                    "matchingOption":  1
+                                                                                                                }
+                                                                                       }
+                                                                                   ],
+                                                                          "metadata":  "_Measures.Invested (Buys)"
+                                                                      }
+                                                     }
+                                                 ]
                                },
                    "visualContainerObjects":  {
                                                   "title":  [
@@ -116,7 +161,7 @@
                                                                                        "text":  {
                                                                                                     "expr":  {
                                                                                                                  "Literal":  {
-                                                                                                                                 "Value":  "\u0027Invested by stock and weight of total\u0027"
+                                                                                                                                 "Value":  "\u0027Invested by stock and weight of total (green = in profit, red = in loss)\u0027"
                                                                                                                              }
                                                                                                              }
                                                                                                 }

@@ -10,7 +10,7 @@
                      "tabOrder":  31000
                  },
     "visual":  {
-                   "visualType":  "clusteredColumnChart",
+                   "visualType":  "waterfallChart",
                    "query":  {
                                  "queryState":  {
                                                     "Category":  {
@@ -20,14 +20,14 @@
                                                                                                            "Column":  {
                                                                                                                           "Expression":  {
                                                                                                                                              "SourceRef":  {
-                                                                                                                                                               "Entity":  "Calendar"
+                                                                                                                                                               "Entity":  "Instrument"
                                                                                                                                                            }
                                                                                                                                          },
-                                                                                                                          "Property":  "Year"
+                                                                                                                          "Property":  "InstrumentName"
                                                                                                                       }
                                                                                                        },
-                                                                                             "queryRef":  "Calendar.Year",
-                                                                                             "nativeQueryRef":  "Year"
+                                                                                             "queryRef":  "Instrument.InstrumentName",
+                                                                                             "nativeQueryRef":  "InstrumentName"
                                                                                          }
                                                                                      ]
                                                                  },
@@ -41,31 +41,88 @@
                                                                                                                                                          "Entity":  "_Measures"
                                                                                                                                                      }
                                                                                                                                    },
-                                                                                                                    "Property":  "Return % (Buys)"
+                                                                                                                    "Property":  "Profit vs S\u0026P 500"
                                                                                                                 }
                                                                                                 },
-                                                                                      "queryRef":  "_Measures.Return % (Buys)",
-                                                                                      "nativeQueryRef":  "Return % (Buys)"
-                                                                                  },
-                                                                                  {
-                                                                                      "field":  {
-                                                                                                    "Measure":  {
-                                                                                                                    "Expression":  {
-                                                                                                                                       "SourceRef":  {
-                                                                                                                                                         "Entity":  "_Measures"
-                                                                                                                                                     }
-                                                                                                                                   },
-                                                                                                                    "Property":  "S\u0026P 500 Return %"
-                                                                                                                }
-                                                                                                },
-                                                                                      "queryRef":  "_Measures.S\u0026P 500 Return %",
-                                                                                      "nativeQueryRef":  "S\u0026P 500 Return %"
+                                                                                      "queryRef":  "_Measures.Profit vs S\u0026P 500",
+                                                                                      "nativeQueryRef":  "Profit vs S\u0026P 500"
                                                                                   }
                                                                               ]
                                                           }
-                                                }
+                                                },
+                                 "sortDefinition":  {
+                                                        "sort":  [
+                                                                     {
+                                                                         "field":  {
+                                                                                       "Measure":  {
+                                                                                                       "Expression":  {
+                                                                                                                          "SourceRef":  {
+                                                                                                                                            "Entity":  "_Measures"
+                                                                                                                                        }
+                                                                                                                      },
+                                                                                                       "Property":  "Profit vs S\u0026P 500"
+                                                                                                   }
+                                                                                   },
+                                                                         "direction":  "Descending"
+                                                                     }
+                                                                 ],
+                                                        "isDefaultSort":  true
+                                                    }
                              },
-                   "drillFilterOtherVisuals":  true,
+                   "objects":  {
+                                   "categoryAxis":  [
+                                                        {
+                                                            "properties":  {
+                                                                               "showAxisTitle":  {
+                                                                                                     "expr":  {
+                                                                                                                  "Literal":  {
+                                                                                                                                  "Value":  "false"
+                                                                                                                              }
+                                                                                                              }
+                                                                                                 }
+                                                                           }
+                                                        }
+                                                    ],
+                                   "sentimentColors":  [
+                                                           {
+                                                               "properties":  {
+                                                                                  "increaseFill":  {
+                                                                                                       "solid":  {
+                                                                                                                     "color":  {
+                                                                                                                                   "expr":  {
+                                                                                                                                                "Literal":  {
+                                                                                                                                                                "Value":  "\u0027#1AAB40\u0027"
+                                                                                                                                                            }
+                                                                                                                                            }
+                                                                                                                               }
+                                                                                                                 }
+                                                                                                   },
+                                                                                  "decreaseFill":  {
+                                                                                                       "solid":  {
+                                                                                                                     "color":  {
+                                                                                                                                   "expr":  {
+                                                                                                                                                "Literal":  {
+                                                                                                                                                                "Value":  "\u0027#D64550\u0027"
+                                                                                                                                                            }
+                                                                                                                                            }
+                                                                                                                               }
+                                                                                                                 }
+                                                                                                   },
+                                                                                  "totalFill":  {
+                                                                                                    "solid":  {
+                                                                                                                  "color":  {
+                                                                                                                                "expr":  {
+                                                                                                                                             "Literal":  {
+                                                                                                                                                             "Value":  "\u0027#118DFF\u0027"
+                                                                                                                                                         }
+                                                                                                                                         }
+                                                                                                                            }
+                                                                                                              }
+                                                                                                }
+                                                                              }
+                                                           }
+                                                       ]
+                               },
                    "visualContainerObjects":  {
                                                   "title":  [
                                                                 {
@@ -80,13 +137,14 @@
                                                                                        "text":  {
                                                                                                     "expr":  {
                                                                                                                  "Literal":  {
-                                                                                                                                 "Value":  "\u0027Return of your buys vs S\u0026P 500, by year bought\u0027"
+                                                                                                                                 "Value":  "\u0027Profit vs S\u0026P 500 by stock: what each pick added or lost vs the index\u0027"
                                                                                                                              }
                                                                                                              }
                                                                                                 }
                                                                                    }
                                                                 }
                                                             ]
-                                              }
+                                              },
+                   "drillFilterOtherVisuals":  true
                }
 }
