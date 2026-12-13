@@ -105,9 +105,15 @@ expression fxXlsxSheets =
 		        Attr = (attrs as any, name as text) =>
 		            let r = if attrs is table then Table.SelectRows(attrs, each [Name] = name) else #table({"Value"}, {})
 		            in if Table.IsEmpty(r) then null else r{0}[Value],
+		        // turns XML entities back into characters (e.g. "S&amp;P" -> "S&P"); &amp; is replaced last
+		        XmlDecode = (s as nullable text) as nullable text =>
+		            if s = null then null
+		            else List.Accumulate(
+		                {{"&lt;", "<"}, {"&gt;", ">"}, {"&quot;", """"}, {"&apos;", "'"}, {"&#39;", "'"}, {"&amp;", "&"}},
+		                s, (acc, pair) => Text.Replace(acc, pair{0}, pair{1})),
 		        // text of a <si> or <is> element: direct <t> plus <r><t> rich-text runs
 		        StringItemText = (si as any) as text =>
-		            if si is text then si
+		            if si is text then XmlDecode(si)
 		            else if not (si is table) then ""
 		            else
 		                let
@@ -115,7 +121,7 @@ expression fxXlsxSheets =
 		                    Runs = List.Combine(List.Transform(Children(si, "r")[Value], each Children(_, "t")[Value])),
 		                    Parts = List.Transform(Direct & Runs, each if _ is text then _ else "")
 		                in
-		                    Text.Combine(Parts, ""),
+		                    XmlDecode(Text.Combine(Parts, "")),
 		        SstBin = GetFile("xl/sharedStrings.xml"),
 		        SharedStrings = if SstBin = null then {}
 		            else List.Buffer(List.Transform(Children(Xml.Document(SstBin){0}[Value], "si")[Value], StringItemText)),
@@ -132,7 +138,7 @@ expression fxXlsxSheets =
 		                    if t = "s" then (if VText = null then null else SharedStrings{Number.FromText(VText, "en-US")})
 		                    else if t = "inlineStr" then (let r = Children(Kids, "is") in if Table.IsEmpty(r) then null else StringItemText(r{0}[Value]))
 		                    else if t = "b" then VText = "1"
-		                    else if t = "str" or t = "e" then VText
+		                    else if t = "str" or t = "e" then XmlDecode(VText)
 		                    else if VText = null then null
 		                    else Number.FromText(VText, "en-US")
 		            in
