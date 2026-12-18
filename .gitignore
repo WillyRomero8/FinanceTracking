@@ -2,5 +2,9 @@
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
 
+# Python virtual environment and caches
+.venv/
+__pycache__/
+
 # Excel lock files
 ~$*.xlsx

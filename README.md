@@ -10,6 +10,17 @@ Power BI model for tracking stock activity from XTB account exports.
    - If the project is in another folder, change the `SourceFolder` parameter (*Transform data → Edit parameters*).
    - Power BI Desktop must allow Power BI Project files: *File → Options → Preview features → Power BI Project (.pbip) save option* (on by default in recent versions).
 
+## Python environment
+
+Python 3.12 with a virtual environment in `.venv/` (not committed). To rebuild it:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Activate it in a terminal with `.venv\Scripts\Activate.ps1`. In VS Code, choose *Python: Select Interpreter → .venv*.
+
 ## Model
 
 Star schema. All amounts are in EUR, the account currency.
